@@ -1,5 +1,3 @@
-# fca-handbook-assistant
-Find, explain and cite FCA Consumer Duty rules (PRIN 2A.5)
 # FCA Handbook Assistant
 
 An AI assistant that answers questions about the FCA's Consumer Duty rules in plain English, and always shows the exact rule it used.
@@ -20,7 +18,7 @@ check it themselves.
 
 ## Example question
 
-> [Write one question a user might ask]
+> When should a firm give customers information about a product?
 
 ## Status
 
