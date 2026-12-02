@@ -15,6 +15,18 @@ def find_by_id(provisions, query):
     return None
 
 
+def word_search(provisions, query, top_n=3):
+    words = query.lower().replace(",", " ").split()
+    results = []
+    for p in provisions:
+        text = p["text"].lower()
+        score = sum(text.count(w) for w in words)
+        if score > 0:
+            results.append((score, p))
+    results.sort(key=lambda r: r[0], reverse=True)
+    return results[:top_n]
+
+
 def main():
     if len(sys.argv) < 2:
         print('Usage: python3 search.py "PRIN 2A.5.3R"')
@@ -25,7 +37,16 @@ def main():
     result = find_by_id(provisions, query)
 
     if result is None:
-        print(f"No provision found with ID: {query}")
+        matches = word_search(provisions, query)
+        if not matches:
+            print(f"No provisions found for: {query}")
+            return
+        print(f"Top matches for: {query}\n")
+        for score, p in matches:
+            print(f"{p['id']}  (score {score})")
+            print(p["text"][:150] + "...")
+            print("Source:", p["source_url"])
+            print()
         return
 
     print(result["id"], f"({result['type']})")
