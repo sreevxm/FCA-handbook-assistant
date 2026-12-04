@@ -15,14 +15,28 @@ def find_by_id(provisions, query):
     return None
 
 
-def word_search(provisions, query, top_n=3):
-    words = query.lower().replace(",", " ").split()
+STOP_WORDS = {
+    "a", "an", "the", "and", "or", "of", "to", "in", "on", "for", "with",
+    "is", "are", "be", "do", "does", "this", "that", "what", "how", "many",
+    "should", "can", "me", "show", "them", "it", "by", "at", "from",
+    "firm", "firms", "must",
+}
+
+
+def word_search(provisions, query, top_n=3, min_match=0.5):
+    words = [w.strip("?.,!") for w in query.lower().split()]
+    words = [w for w in words if w and w not in STOP_WORDS]
+    if not words:
+        return []
+
     results = []
     for p in provisions:
-        text = p["text"].lower()
-        score = sum(text.count(w) for w in words)
-        if score > 0:
-            results.append((score, p))
+        text = (p["id"] + " " + p["text"]).lower()
+        matched = sum(1 for w in words if w in text)
+        coverage = matched / len(words)
+        if coverage >= min_match:
+            results.append((round(coverage, 2), p))
+
     results.sort(key=lambda r: r[0], reverse=True)
     return results[:top_n]
 

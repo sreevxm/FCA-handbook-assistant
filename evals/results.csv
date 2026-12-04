@@ -1,11 +1,11 @@
 question,expected,found,result
-Show me PRIN 2A.5.3R,PRIN 2A.5.3R,"PRIN 2A.5.1R, PRIN 2A.5.3R, PRIN 2A.5.2G",PASS
-Must communications be clear and fair?,PRIN 2A.5.3R,"PRIN 2A.5.1R, PRIN 2A.5.3R",PASS
-Does this cover posts on social media?,PRIN 2A.5.1R,"PRIN 2A.5.1R, PRIN 2A.5.3R, PRIN 2A.5.2G",PASS
-What does retail customers mean in this section?,PRIN 2A.5.2G,"PRIN 2A.5.1R, PRIN 2A.5.3R, PRIN 2A.5.2G",PASS
-How many hours before purchase must firms send info?,insufficient_evidence,"PRIN 2A.5.1R, PRIN 2A.5.3R",FAIL
-Do firms need to avoid misleading customers?,PRIN 2A.5.3R,"PRIN 2A.5.1R, PRIN 2A.5.3R, PRIN 2A.5.2G",PASS
-Should customers be able to understand what firms tell them?,PRIN 2A.5.3R,"PRIN 2A.5.1R, PRIN 2A.5.3R, PRIN 2A.5.2G",PASS
-Does this apply to phone calls with customers?,PRIN 2A.5.1R,"PRIN 2A.5.1R, PRIN 2A.5.3R, PRIN 2A.5.2G",PASS
-What font size must a firm use in letters?,insufficient_evidence,"PRIN 2A.5.1R, PRIN 2A.5.3R, PRIN 2A.5.2G",FAIL
-Can a firm charge a fee for paper statements?,insufficient_evidence,"PRIN 2A.5.1R, PRIN 2A.5.3R, PRIN 2A.5.2G",FAIL
+Show me PRIN 2A.5.3R,PRIN 2A.5.3R,"PRIN 2A.5.3R, PRIN 2A.5.1R, PRIN 2A.5.2G",PASS
+Must communications be clear and fair?,PRIN 2A.5.3R,PRIN 2A.5.3R,PASS
+Does this cover posts on social media?,PRIN 2A.5.1R,PRIN 2A.5.1R,PASS
+What does retail customers mean in this section?,PRIN 2A.5.2G,"PRIN 2A.5.2G, PRIN 2A.5.1R, PRIN 2A.5.3R",PASS
+How many hours before purchase must firms send info?,insufficient_evidence,nothing,PASS
+Do firms need to avoid misleading customers?,PRIN 2A.5.3R,PRIN 2A.5.3R,PASS
+Should customers be able to understand what firms tell them?,PRIN 2A.5.3R,PRIN 2A.5.3R,PASS
+Does this apply to phone calls with customers?,PRIN 2A.5.1R,nothing,FAIL
+What font size must a firm use in letters?,insufficient_evidence,nothing,PASS
+Can a firm charge a fee for paper statements?,insufficient_evidence,nothing,PASS
