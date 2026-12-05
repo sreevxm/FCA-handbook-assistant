@@ -6,6 +6,6 @@ question,expected
 "How many hours before purchase must firms send info?",insufficient_evidence
 "Do firms need to avoid misleading customers?",PRIN 2A.5.3R
 "Should customers be able to understand what firms tell them?",PRIN 2A.5.3R
-"Does this apply to phone calls with customers?",PRIN 2A.5.1R
+"Does this apply to phone calls with customers?",PRIN 2A.5.1R|PRIN 2A.5.9R
 "What font size must a firm use in letters?",insufficient_evidence
 "Can a firm charge a fee for paper statements?",insufficient_evidence
