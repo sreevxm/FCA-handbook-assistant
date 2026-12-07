@@ -1,5 +1,8 @@
 import os
 import sys
+import json      # NEW
+import time      # NEW
+from datetime import datetime, timezone  # NEW
 from typing import TypedDict
 from dotenv import load_dotenv
 import anthropic
@@ -9,16 +12,20 @@ from vector_search import build_index
 from rerank import load_reranker
 from answer import retrieve, ask_claude, SNAPSHOT, DISCLAIMER
 
+LOG_PATH = "logs/audit.jsonl"  # NEW
+
 
 # The shared notepad every node can read and write
 class State(TypedDict, total=False):
     question: str
+    started: float        # NEW
     rules: list
     result: dict
     verified: list
     rejected: list
     needs_review: bool
     review_reasons: list
+    tokens: dict          # NEW
 
 
 # Load everything once
@@ -51,13 +58,17 @@ def decline_node(state):
         "rejected": [],
         "needs_review": False,
         "review_reasons": [],
+        "tokens": {"in": 0, "out": 0},  # NEW
     }
 
 
 def generate_node(state):
     print("→ generate")
     result, usage = ask_claude(client, state["question"], state["rules"])
-    return {"result": result}
+    return {
+        "result": result,
+        "tokens": {"in": usage.input_tokens, "out": usage.output_tokens},  # NEW
+    }
 
 
 def verify_node(state):
@@ -80,10 +91,32 @@ def review_node(state):
         reasons.append("a citation was removed")
     if level != "not_covered" and not state.get("verified"):
         reasons.append("no citation could be verified")
-    if level == "not_covered":  # NEW
+    if level == "not_covered":
         reasons.append(
-            "rules were found but Claude said not covered, so search may have missed")  # NEW
+            "rules were found but Claude said not covered, so search may have missed")
     return {"needs_review": bool(reasons), "review_reasons": reasons}
+
+
+def log_node(state):  # NEW
+    print("→ log")
+    record = {
+        "time": datetime.now(timezone.utc).isoformat(),
+        "question": state["question"],
+        "retrieved": [p["id"] for p in state.get("rules", [])],
+        "evidence_level": state["result"].get("evidence_level"),
+        "answer": state["result"].get("answer", ""),
+        "verified": state.get("verified", []),
+        "rejected": state.get("rejected", []),
+        "needs_review": state.get("needs_review", False),
+        "review_reasons": state.get("review_reasons", []),
+        "tokens": state.get("tokens", {}),
+        "seconds": round(time.time() - state["started"], 2),
+        "snapshot": SNAPSHOT,
+    }
+    os.makedirs("logs", exist_ok=True)
+    with open(LOG_PATH, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record) + "\n")
+    return {}
 
 
 # --- Decision: which way after retrieve? ---
@@ -100,6 +133,7 @@ graph.add_node("decline", decline_node)
 graph.add_node("generate", generate_node)
 graph.add_node("verify", verify_node)
 graph.add_node("review", review_node)
+graph.add_node("log", log_node)  # NEW
 
 graph.set_entry_point("retrieve")
 graph.add_conditional_edges(
@@ -107,8 +141,9 @@ graph.add_conditional_edges(
     {"generate": "generate", "decline": "decline"})
 graph.add_edge("generate", "verify")
 graph.add_edge("verify", "review")
-graph.add_edge("review", END)
-graph.add_edge("decline", END)
+graph.add_edge("review", "log")   # NEW (was review → END)
+graph.add_edge("decline", "log")  # NEW (was decline → END)
+graph.add_edge("log", END)        # NEW
 
 app = graph.compile()
 
@@ -116,7 +151,7 @@ app = graph.compile()
 def main():
     question = sys.argv[1]
     print(f"\nQuestion: {question}\n")
-    final = app.invoke({"question": question})
+    final = app.invoke({"question": question, "started": time.time()})  # NEW
 
     r = final["result"]
     print(f"\nEvidence: {r['evidence_level'].replace('_', ' ').upper()}")
