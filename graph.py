@@ -17,6 +17,8 @@ class State(TypedDict, total=False):
     result: dict
     verified: list
     rejected: list
+    needs_review: bool     # NEW
+    review_reasons: list   # NEW
 
 
 # Load everything once
@@ -47,6 +49,8 @@ def decline_node(state):
         },
         "verified": [],
         "rejected": [],
+        "needs_review": False,
+        "review_reasons": [],
     }
 
 
@@ -66,6 +70,19 @@ def verify_node(state):
     }
 
 
+def review_node(state):  # NEW
+    print("→ review")
+    level = state["result"].get("evidence_level")
+    reasons = []
+    if level == "partly_supported":
+        reasons.append("the rules only partly answer this")
+    if state.get("rejected"):
+        reasons.append("a citation was removed")
+    if level != "not_covered" and not state.get("verified"):
+        reasons.append("no citation could be verified")
+    return {"needs_review": bool(reasons), "review_reasons": reasons}
+
+
 # --- Decision: which way after retrieve? ---
 
 def route_after_retrieve(state):
@@ -79,13 +96,15 @@ graph.add_node("retrieve", retrieve_node)
 graph.add_node("decline", decline_node)
 graph.add_node("generate", generate_node)
 graph.add_node("verify", verify_node)
+graph.add_node("review", review_node)  # NEW
 
 graph.set_entry_point("retrieve")
 graph.add_conditional_edges(
     "retrieve", route_after_retrieve,
     {"generate": "generate", "decline": "decline"})
 graph.add_edge("generate", "verify")
-graph.add_edge("verify", END)
+graph.add_edge("verify", "review")  # NEW (was verify → END)
+graph.add_edge("review", END)       # NEW
 graph.add_edge("decline", END)
 
 app = graph.compile()
@@ -98,6 +117,8 @@ def main():
 
     r = final["result"]
     print(f"\nEvidence: {r['evidence_level'].replace('_', ' ').upper()}")
+    if final.get("needs_review"):  # NEW
+        print(f"🚩 NEEDS HUMAN REVIEW: {'; '.join(final['review_reasons'])}")
     if r.get("answer"):
         print(f"\n{r['answer']}")
     if r.get("missing"):
