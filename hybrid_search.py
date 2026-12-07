@@ -1,6 +1,7 @@
 import sys
 from search import load_provisions, word_search
 from vector_search import build_index, vector_search
+from bm25_search import bm25_search
 
 
 def hybrid_search(model, embeddings, provisions, query,
@@ -44,6 +45,28 @@ def main():
         print("Nothing found. Not covered by PRIN 2A.5.")
     for combined, w, v, p in matches:
         print(f"{p['id']}  hybrid {combined}  (word {w}, meaning {v})")
+
+
+def hybrid_v2(model, embeddings, bm25, provisions, query,
+              top_n=3, min_meaning=0.3, min_bm25=1.0):
+    everything = len(provisions)
+    bm25_results = bm25_search(bm25, provisions, query,
+                               top_n=everything, min_score=0)
+    vector_results = vector_search(model, embeddings, provisions, query,
+                                   top_n=everything, min_score=-1)
+    bm25_scores = {p["id"]: s for s, p in bm25_results}
+    vector_scores = {p["id"]: s for s, p in vector_results}
+
+    results = []
+    for p in provisions:
+        b = bm25_scores.get(p["id"], 0)
+        v = vector_scores.get(p["id"], 0)
+        if v >= min_meaning or b >= min_bm25:
+            b_norm = min(b / 5, 1.0)
+            combined = 0.5 * b_norm + 0.5 * v
+            results.append((round(combined, 2), round(b, 2), round(v, 2), p))
+    results.sort(key=lambda r: r[0], reverse=True)
+    return results[:top_n]
 
 
 if __name__ == "__main__":

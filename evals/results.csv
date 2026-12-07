@@ -1,11 +1,11 @@
-question,expected,word_found,word_result,vector_found,vector_result,hybrid_found,hybrid_result,bm25_found,bm25_result
-Show me PRIN 2A.5.3R,PRIN 2A.5.3R,"PRIN 2A.5.3R, PRIN 2A.5.4R, PRIN 2A.5.5R",PASS,"PRIN 2A.5.4R, PRIN 2A.5.5R, PRIN 2A.5.2G",FAIL,"PRIN 2A.5.4R, PRIN 2A.5.5R, PRIN 2A.5.3R",PASS,"PRIN 2A.5.4R, PRIN 2A.5.5R, PRIN 2A.5.3R",PASS
-Must communications be clear and fair?,PRIN 2A.5.3R,PRIN 2A.5.3R,PASS,"PRIN 2A.5.6R, PRIN 2A.5.12G, PRIN 2A.5.13G",FAIL,"PRIN 2A.5.3R, PRIN 2A.5.12G, PRIN 2A.5.13G",PASS,PRIN 2A.5.3R,PASS
-Does this cover posts on social media?,PRIN 2A.5.1R,PRIN 2A.5.1R,PASS,nothing,FAIL,nothing,FAIL,"PRIN 2A.5.1R, PRIN 2A.5.7G",PASS
-What does retail customers mean in this section?,PRIN 2A.5.2G,"PRIN 2A.5.2G, PRIN 2A.5.1R, PRIN 2A.5.7G",PASS,"PRIN 2A.5.7G, PRIN 2A.5.3R, PRIN 2A.5.6R",FAIL,"PRIN 2A.5.2G, PRIN 2A.5.7G, PRIN 2A.5.1R",PASS,"PRIN 2A.5.2G, PRIN 2A.5.1R, PRIN 2A.5.3R",PASS
-How many hours before purchase must firms send info?,insufficient_evidence,PRIN 2A.5.5R,FAIL,"PRIN 2A.5.15R, PRIN 2A.5.5R, PRIN 2A.5.12G",FAIL,"PRIN 2A.5.5R, PRIN 2A.5.12G, PRIN 2A.5.15R",FAIL,PRIN 2A.5.5R,FAIL
-Do firms need to avoid misleading customers?,PRIN 2A.5.3R,"PRIN 2A.5.3R, PRIN 2A.5.6R, PRIN 2A.5.7G",PASS,"PRIN 2A.5.7G, PRIN 2A.5.13G, PRIN 2A.5.3R",PASS,"PRIN 2A.5.3R, PRIN 2A.5.7G, PRIN 2A.5.12G",PASS,"PRIN 2A.5.3R, PRIN 2A.5.6R, PRIN 2A.5.7G",PASS
-Should customers be able to understand what firms tell them?,PRIN 2A.5.3R,"PRIN 2A.5.7G, PRIN 2A.5.3R, PRIN 2A.5.5R",PASS,"PRIN 2A.5.7G, PRIN 2A.5.3R, PRIN 2A.5.8R",PASS,"PRIN 2A.5.7G, PRIN 2A.5.3R, PRIN 2A.5.8R",PASS,PRIN 2A.5.9R,FAIL
-Does this apply to phone calls with customers?,PRIN 2A.5.1R|PRIN 2A.5.9R,nothing,FAIL,"PRIN 2A.5.9R, PRIN 2A.5.12G, PRIN 2A.5.6R",PASS,"PRIN 2A.5.9R, PRIN 2A.5.12G, PRIN 2A.5.6R",PASS,nothing,FAIL
-What font size must a firm use in letters?,insufficient_evidence,PRIN 2A.5.7G,FAIL,nothing,PASS,nothing,PASS,PRIN 2A.5.7G,FAIL
-Can a firm charge a fee for paper statements?,insufficient_evidence,nothing,PASS,nothing,PASS,nothing,PASS,nothing,PASS
+question,expected,word_found,word_result,vector_found,vector_result,hybrid_found,hybrid_result,bm25_found,bm25_result,v2_found,v2_result
+Show me PRIN 2A.5.3R,PRIN 2A.5.3R,"PRIN 2A.5.3R, PRIN 2A.5.4R, PRIN 2A.5.5R",PASS,"PRIN 2A.5.4R, PRIN 2A.5.5R, PRIN 2A.5.2G",FAIL,"PRIN 2A.5.4R, PRIN 2A.5.5R, PRIN 2A.5.3R",PASS,"PRIN 2A.5.4R, PRIN 2A.5.5R, PRIN 2A.5.3R",PASS,"PRIN 2A.5.4R, PRIN 2A.5.5R, PRIN 2A.5.3R",PASS
+Must communications be clear and fair?,PRIN 2A.5.3R,PRIN 2A.5.3R,PASS,"PRIN 2A.5.6R, PRIN 2A.5.12G, PRIN 2A.5.13G",FAIL,"PRIN 2A.5.3R, PRIN 2A.5.12G, PRIN 2A.5.13G",PASS,PRIN 2A.5.3R,PASS,"PRIN 2A.5.3R, PRIN 2A.5.11G, PRIN 2A.5.10R",PASS
+Does this cover posts on social media?,PRIN 2A.5.1R,PRIN 2A.5.1R,PASS,nothing,FAIL,nothing,FAIL,"PRIN 2A.5.1R, PRIN 2A.5.7G",PASS,"PRIN 2A.5.1R, PRIN 2A.5.7G",PASS
+What does retail customers mean in this section?,PRIN 2A.5.2G,"PRIN 2A.5.2G, PRIN 2A.5.1R, PRIN 2A.5.7G",PASS,"PRIN 2A.5.7G, PRIN 2A.5.3R, PRIN 2A.5.6R",FAIL,"PRIN 2A.5.2G, PRIN 2A.5.7G, PRIN 2A.5.1R",PASS,"PRIN 2A.5.2G, PRIN 2A.5.1R, PRIN 2A.5.3R",PASS,"PRIN 2A.5.2G, PRIN 2A.5.1R, PRIN 2A.5.3R",PASS
+How many hours before purchase must firms send info?,insufficient_evidence,PRIN 2A.5.5R,FAIL,"PRIN 2A.5.15R, PRIN 2A.5.5R, PRIN 2A.5.12G",FAIL,"PRIN 2A.5.5R, PRIN 2A.5.12G, PRIN 2A.5.15R",FAIL,PRIN 2A.5.5R,FAIL,"PRIN 2A.5.5R, PRIN 2A.5.1R, PRIN 2A.5.10R",FAIL
+Do firms need to avoid misleading customers?,PRIN 2A.5.3R,"PRIN 2A.5.3R, PRIN 2A.5.6R, PRIN 2A.5.7G",PASS,"PRIN 2A.5.7G, PRIN 2A.5.13G, PRIN 2A.5.3R",PASS,"PRIN 2A.5.3R, PRIN 2A.5.7G, PRIN 2A.5.12G",PASS,"PRIN 2A.5.3R, PRIN 2A.5.6R, PRIN 2A.5.7G",PASS,"PRIN 2A.5.3R, PRIN 2A.5.7G, PRIN 2A.5.6R",PASS
+Should customers be able to understand what firms tell them?,PRIN 2A.5.3R,"PRIN 2A.5.7G, PRIN 2A.5.3R, PRIN 2A.5.5R",PASS,"PRIN 2A.5.7G, PRIN 2A.5.3R, PRIN 2A.5.8R",PASS,"PRIN 2A.5.7G, PRIN 2A.5.3R, PRIN 2A.5.8R",PASS,PRIN 2A.5.9R,FAIL,"PRIN 2A.5.9R, PRIN 2A.5.3R, PRIN 2A.5.8R",PASS
+Does this apply to phone calls with customers?,PRIN 2A.5.1R|PRIN 2A.5.9R,nothing,FAIL,"PRIN 2A.5.9R, PRIN 2A.5.12G, PRIN 2A.5.6R",PASS,"PRIN 2A.5.9R, PRIN 2A.5.12G, PRIN 2A.5.6R",PASS,nothing,FAIL,"PRIN 2A.5.12G, PRIN 2A.5.6R, PRIN 2A.5.8R",FAIL
+What font size must a firm use in letters?,insufficient_evidence,PRIN 2A.5.7G,FAIL,nothing,PASS,nothing,PASS,PRIN 2A.5.7G,FAIL,PRIN 2A.5.7G,FAIL
+Can a firm charge a fee for paper statements?,insufficient_evidence,nothing,PASS,nothing,PASS,nothing,PASS,nothing,PASS,nothing,PASS
