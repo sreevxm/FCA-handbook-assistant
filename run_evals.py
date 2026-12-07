@@ -26,6 +26,8 @@ def main():
     bm25_passed = 0
     v2_passed = 0
     rr_passed = 0  # RR
+    hybrid_top1 = 0
+    rr_top1 = 0
 
     print("WORD  VECTOR  HYBRID  BM25  V2    RERANK  QUESTION")  # RR
     with open("evals/dev.csv", encoding="utf-8") as f:
@@ -61,6 +63,8 @@ def main():
             bm25_ok = is_correct(expected, bm25_found)
             v2_ok = is_correct(expected, v2_found)
             rr_ok = is_correct(expected, rr_found)  # RR
+            hybrid_top1 += is_correct(expected, hybrid_found[:1])
+            rr_top1 += is_correct(expected, rr_found[:1])
             word_passed += word_ok
             vector_passed += vector_ok
             hybrid_passed += hybrid_ok
@@ -104,6 +108,8 @@ def main():
     print(f"BM25 search:   {bm25_passed} of {len(rows)}")
     print(f"Hybrid v2:     {v2_passed} of {len(rows)}")
     print(f"Rerank:        {rr_passed} of {len(rows)}")  # RR
+    print(f"\nTop-1 hybrid:  {hybrid_top1} of {len(rows)}")
+    print(f"Top-1 rerank:  {rr_top1} of {len(rows)}")
 
 
 if __name__ == "__main__":
