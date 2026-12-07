@@ -1,0 +1,21 @@
+question,expected
+"What is the purpose of the consumer understanding outcome?",PRIN 2A.5.3R
+"How should firms communicate with retail customers?",PRIN 2A.5.3R|PRIN 2A.5.7G
+"When should a firm provide information to customers?",PRIN 2A.5.5R
+"Which communication channels are covered by the consumer understanding rules?",PRIN 2A.5.1R|PRIN 2A.5.6R
+"How should firms support vulnerable customers through communication?",PRIN 2A.5.8R|PRIN 2A.5.9R
+"When should firms test their communications?",PRIN 2A.5.10R|PRIN 2A.5.12G
+"What factors should firms consider before testing communications?",PRIN 2A.5.12G
+"What should a firm do if it discovers problems with its communications?",PRIN 2A.5.10R|PRIN 2A.5.13G
+"Can a bank hide important details in tiny text?",PRIN 2A.5.7G|PRIN 2A.5.3R
+"What if a customer cannot understand complicated financial terms?",PRIN 2A.5.7G
+"Can a bank give customers so much information that they become confused?",PRIN 2A.5.7G
+"Should a bank employee check whether I understood their explanation during a phone call?",PRIN 2A.5.9R
+"Can a company rush me into choosing a financial product without giving me time to think?",PRIN 2A.5.6R|PRIN 2A.5.5R
+"What does PRIN 2A.5.8R require?",PRIN 2A.5.8R
+"Explain PRIN 2A.5.12G.",PRIN 2A.5.12G
+"What is the maximum interest rate for a personal loan?",insufficient_evidence
+"How much deposit do I need to buy a house?",insufficient_evidence
+"What is the minimum credit score required for a mortgage?",insufficient_evidence
+"How do I calculate capital gains tax?",insufficient_evidence
+"Can an international student apply for a UK credit card?",insufficient_evidence
