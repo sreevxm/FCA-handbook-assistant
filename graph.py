@@ -17,8 +17,8 @@ class State(TypedDict, total=False):
     result: dict
     verified: list
     rejected: list
-    needs_review: bool     # NEW
-    review_reasons: list   # NEW
+    needs_review: bool
+    review_reasons: list
 
 
 # Load everything once
@@ -70,7 +70,7 @@ def verify_node(state):
     }
 
 
-def review_node(state):  # NEW
+def review_node(state):
     print("→ review")
     level = state["result"].get("evidence_level")
     reasons = []
@@ -80,6 +80,9 @@ def review_node(state):  # NEW
         reasons.append("a citation was removed")
     if level != "not_covered" and not state.get("verified"):
         reasons.append("no citation could be verified")
+    if level == "not_covered":  # NEW
+        reasons.append(
+            "rules were found but Claude said not covered, so search may have missed")  # NEW
     return {"needs_review": bool(reasons), "review_reasons": reasons}
 
 
@@ -96,15 +99,15 @@ graph.add_node("retrieve", retrieve_node)
 graph.add_node("decline", decline_node)
 graph.add_node("generate", generate_node)
 graph.add_node("verify", verify_node)
-graph.add_node("review", review_node)  # NEW
+graph.add_node("review", review_node)
 
 graph.set_entry_point("retrieve")
 graph.add_conditional_edges(
     "retrieve", route_after_retrieve,
     {"generate": "generate", "decline": "decline"})
 graph.add_edge("generate", "verify")
-graph.add_edge("verify", "review")  # NEW (was verify → END)
-graph.add_edge("review", END)       # NEW
+graph.add_edge("verify", "review")
+graph.add_edge("review", END)
 graph.add_edge("decline", END)
 
 app = graph.compile()
@@ -117,7 +120,7 @@ def main():
 
     r = final["result"]
     print(f"\nEvidence: {r['evidence_level'].replace('_', ' ').upper()}")
-    if final.get("needs_review"):  # NEW
+    if final.get("needs_review"):
         print(f"🚩 NEEDS HUMAN REVIEW: {'; '.join(final['review_reasons'])}")
     if r.get("answer"):
         print(f"\n{r['answer']}")
