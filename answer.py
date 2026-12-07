@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 import anthropic
 from search import load_provisions, find_by_id
 from vector_search import build_index
-from hybrid_search import hybrid_search
+from rerank import load_reranker, rerank_search  # RR
 
 MODEL = "claude-sonnet-5-5"
 SNAPSHOT = "25 Sep 2026"
@@ -20,11 +20,12 @@ Reply with JSON only, using these keys:
 - "missing": what the rules do NOT say that the question asks (empty if nothing)"""
 
 
-def retrieve(model, embeddings, provisions, question):
+def retrieve(reranker, model, embeddings, provisions, question):  # RR
     exact = find_by_id(provisions, question)
     if exact:
         return [exact]
-    return [p for c, w, v, p in hybrid_search(model, embeddings, provisions, question)]
+    return [p for s, p in rerank_search(  # RR
+        reranker, model, embeddings, provisions, question)]
 
 
 def build_prompt(question, rules):
@@ -57,8 +58,9 @@ def main():
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     provisions = load_provisions()
     model, embeddings = build_index(provisions)
+    reranker = load_reranker()  # RR
 
-    rules = retrieve(model, embeddings, provisions, question)
+    rules = retrieve(reranker, model, embeddings, provisions, question)  # RR
 
     print(f"\nQuestion: {question}\n")
 
