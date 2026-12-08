@@ -39,3 +39,8 @@ def test_word_search_finds_clear_and_fair():
 
 def test_word_search_returns_nothing_for_nonsense():
     assert word_search(load_provisions(), "pizza") == []
+
+
+def test_find_by_id_with_punctuation():
+    result = find_by_id(load_provisions(), "Explain PRIN 2A.5.12G.")
+    assert result["id"] == "PRIN 2A.5.12G"

@@ -1,3 +1,4 @@
+import re
 import json
 import sys
 
@@ -7,10 +8,17 @@ def load_provisions(path="data/provisions.json"):
         return json.load(f)
 
 
-def find_by_id(provisions, query):
-    query = query.strip().upper()
+# NEW: finds a rule ID anywhere in the question, e.g. "Explain PRIN 2A.5.12G."
+ID_PATTERN = re.compile(r"(?:PRIN\s*)?(2A\.5\.\d+[RG])", re.IGNORECASE)
+
+
+def find_by_id(provisions, query):  # NEW
+    match = ID_PATTERN.search(query)
+    if not match:
+        return None
+    wanted = "PRIN " + match.group(1).upper()
     for p in provisions:
-        if p["id"].upper() == query:
+        if p["id"].upper() == wanted:
             return p
     return None
 

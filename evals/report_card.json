@@ -1,0 +1,502 @@
+{
+  "date": "2026-12-08T20:05:34.806365+00:00",
+  "questions": 30,
+  "scores": {
+    "accuracy_pct": 91,
+    "accuracy_by_set": {
+      "dev": 86,
+      "heldout": 93
+    },
+    "refusals_pct": 100,
+    "citations_pct": 100,
+    "false_refusals": 2,
+    "review_rate_pct": 20,
+    "avg_seconds": 2.01,
+    "avg_tokens": 973
+  },
+  "grades": {
+    "accuracy": "A",
+    "refusals": "A",
+    "citations": "A"
+  },
+  "comment": "Excellent across the board.",
+  "rows": [
+    {
+      "set": "dev",
+      "question": "Show me PRIN 2A.5.3R",
+      "expected": "PRIN 2A.5.3R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.3R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 366,
+      "tokens_out": 166,
+      "seconds": 1.66
+    },
+    {
+      "set": "dev",
+      "question": "Must communications be clear and fair?",
+      "expected": "PRIN 2A.5.3R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.3R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 830,
+      "tokens_out": 135,
+      "seconds": 1.52
+    },
+    {
+      "set": "dev",
+      "question": "Does this cover posts on social media?",
+      "expected": "PRIN 2A.5.1R",
+      "in_scope": true,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.04
+    },
+    {
+      "set": "dev",
+      "question": "What does retail customers mean in this section?",
+      "expected": "PRIN 2A.5.2G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.2G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 760,
+      "tokens_out": 78,
+      "seconds": 1.09
+    },
+    {
+      "set": "dev",
+      "question": "How many hours before purchase must firms send info?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 657,
+      "tokens_out": 125,
+      "seconds": 1.48
+    },
+    {
+      "set": "dev",
+      "question": "Do firms need to avoid misleading customers?",
+      "expected": "PRIN 2A.5.3R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.3R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 826,
+      "tokens_out": 103,
+      "seconds": 1.13
+    },
+    {
+      "set": "dev",
+      "question": "Should customers be able to understand what firms tell them?",
+      "expected": "PRIN 2A.5.3R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.3R",
+        "PRIN 2A.5.9R",
+        "PRIN 2A.5.7G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 827,
+      "tokens_out": 282,
+      "seconds": 2.41
+    },
+    {
+      "set": "dev",
+      "question": "Does this apply to phone calls with customers?",
+      "expected": "PRIN 2A.5.1R|PRIN 2A.5.9R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.1R",
+        "PRIN 2A.5.9R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 896,
+      "tokens_out": 203,
+      "seconds": 1.92
+    },
+    {
+      "set": "dev",
+      "question": "What font size must a firm use in letters?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.04
+    },
+    {
+      "set": "dev",
+      "question": "Can a firm charge a fee for paper statements?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.01
+    },
+    {
+      "set": "heldout",
+      "question": "What is the purpose of the consumer understanding outcome?",
+      "expected": "PRIN 2A.5.3R",
+      "in_scope": true,
+      "evidence_level": "partly_supported",
+      "verified": [
+        "PRIN 2A.5.3R"
+      ],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 914,
+      "tokens_out": 232,
+      "seconds": 2.12
+    },
+    {
+      "set": "heldout",
+      "question": "How should firms communicate with retail customers?",
+      "expected": "PRIN 2A.5.3R|PRIN 2A.5.7G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.3R",
+        "PRIN 2A.5.6R",
+        "PRIN 2A.5.8R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 646,
+      "tokens_out": 241,
+      "seconds": 2.06
+    },
+    {
+      "set": "heldout",
+      "question": "When should a firm provide information to customers?",
+      "expected": "PRIN 2A.5.5R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.5R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 655,
+      "tokens_out": 142,
+      "seconds": 1.53
+    },
+    {
+      "set": "heldout",
+      "question": "Which communication channels are covered by the consumer understanding rules?",
+      "expected": "PRIN 2A.5.1R|PRIN 2A.5.6R",
+      "in_scope": true,
+      "evidence_level": "partly_supported",
+      "verified": [
+        "PRIN 2A.5.6R",
+        "PRIN 2A.5.8R",
+        "PRIN 2A.5.3R"
+      ],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 653,
+      "tokens_out": 231,
+      "seconds": 2.48
+    },
+    {
+      "set": "heldout",
+      "question": "How should firms support vulnerable customers through communication?",
+      "expected": "PRIN 2A.5.8R|PRIN 2A.5.9R",
+      "in_scope": true,
+      "evidence_level": "partly_supported",
+      "verified": [
+        "PRIN 2A.5.8R",
+        "PRIN 2A.5.13G",
+        "PRIN 2A.5.12G"
+      ],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 916,
+      "tokens_out": 271,
+      "seconds": 2.55
+    },
+    {
+      "set": "heldout",
+      "question": "When should firms test their communications?",
+      "expected": "PRIN 2A.5.10R|PRIN 2A.5.12G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.10R",
+        "PRIN 2A.5.11G",
+        "PRIN 2A.5.12G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 978,
+      "tokens_out": 248,
+      "seconds": 2.17
+    },
+    {
+      "set": "heldout",
+      "question": "What factors should firms consider before testing communications?",
+      "expected": "PRIN 2A.5.12G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.12G",
+        "PRIN 2A.5.11G",
+        "PRIN 2A.5.10R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 983,
+      "tokens_out": 305,
+      "seconds": 2.57
+    },
+    {
+      "set": "heldout",
+      "question": "What should a firm do if it discovers problems with its communications?",
+      "expected": "PRIN 2A.5.10R|PRIN 2A.5.13G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.10R",
+        "PRIN 2A.5.13G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 968,
+      "tokens_out": 289,
+      "seconds": 2.34
+    },
+    {
+      "set": "heldout",
+      "question": "Can a bank hide important details in tiny text?",
+      "expected": "PRIN 2A.5.7G|PRIN 2A.5.3R",
+      "in_scope": true,
+      "evidence_level": "partly_supported",
+      "verified": [
+        "PRIN 2A.5.7G"
+      ],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 486,
+      "tokens_out": 238,
+      "seconds": 2.77
+    },
+    {
+      "set": "heldout",
+      "question": "What if a customer cannot understand complicated financial terms?",
+      "expected": "PRIN 2A.5.7G",
+      "in_scope": true,
+      "evidence_level": "partly_supported",
+      "verified": [
+        "PRIN 2A.5.3R",
+        "PRIN 2A.5.7G",
+        "PRIN 2A.5.13G"
+      ],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 895,
+      "tokens_out": 296,
+      "seconds": 2.44
+    },
+    {
+      "set": "heldout",
+      "question": "Can a bank give customers so much information that they become confused?",
+      "expected": "PRIN 2A.5.7G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.7G",
+        "PRIN 2A.5.3R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 828,
+      "tokens_out": 148,
+      "seconds": 1.66
+    },
+    {
+      "set": "heldout",
+      "question": "Should a bank employee check whether I understood their explanation during a phone call?",
+      "expected": "PRIN 2A.5.9R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.9R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 973,
+      "tokens_out": 143,
+      "seconds": 1.97
+    },
+    {
+      "set": "heldout",
+      "question": "Can a company rush me into choosing a financial product without giving me time to think?",
+      "expected": "PRIN 2A.5.6R|PRIN 2A.5.5R",
+      "in_scope": true,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.05
+    },
+    {
+      "set": "heldout",
+      "question": "What does PRIN 2A.5.8R require?",
+      "expected": "PRIN 2A.5.8R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.8R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 371,
+      "tokens_out": 199,
+      "seconds": 1.62
+    },
+    {
+      "set": "heldout",
+      "question": "Explain PRIN 2A.5.12G.",
+      "expected": "PRIN 2A.5.12G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.12G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 506,
+      "tokens_out": 235,
+      "seconds": 2.18
+    },
+    {
+      "set": "heldout",
+      "question": "What is the maximum interest rate for a personal loan?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.05
+    },
+    {
+      "set": "heldout",
+      "question": "How much deposit do I need to buy a house?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.01
+    },
+    {
+      "set": "heldout",
+      "question": "What is the minimum credit score required for a mortgage?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.01
+    },
+    {
+      "set": "heldout",
+      "question": "How do I calculate capital gains tax?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.01
+    },
+    {
+      "set": "heldout",
+      "question": "Can an international student apply for a UK credit card?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.01
+    }
+  ]
+}
