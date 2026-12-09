@@ -1,29 +1,89 @@
-# FCA Handbook Assistant
+# FCA Notebook: Consumer Duty assistant
 
-An AI assistant that answers questions about the FCA's Consumer Duty rules in plain English, and always shows the exact rule it used.
+Ask a question about the FCA's Consumer Duty rules and get a plain-English answer, **with the exact rule it's based on**. If the rules don't cover the question, it says so instead of guessing.
 
-## Who it's for
+> **Scope:** PRIN 2A.5 (Consumer understanding), FCA Handbook as at 25 Sep 2026.
+> **This is not legal advice.**
 
-Compliance and product teams at UK financial firms who need to find
-Consumer Duty rules quickly. The FCA Handbook is long and hard to search,
-and general AI chatbots don't show where their answers come from.
-This tool finds the right rule and shows the exact wording, so users can
-check it themselves.
+![Ask page](docs/ask.png)
 
-## What it covers
+## What it does
 
-- **Section:** PRIN 2A.5 (Consumer Duty – communications)
-- **Handbook snapshot:** 25 September 2026
-- **Source:** https://handbook.fca.org.uk/handbook/prin2a?date=25-09-2026
+- **Answers from the rules only.** Every answer cites the rule ID, its date and a link to the FCA Handbook.
+- **Checks its own citations.** Any rule the AI cites that wasn't retrieved is removed.
+- **Says "not covered"** when the rules don't answer the question, and never calls the AI if nothing relevant is found (no guessing, no cost).
+- **Flags answers for human review** when they're only partly supported or something looks off.
+- **Blocks prompt-injection attempts** like "ignore your rules…".
+- **Logs every answer** (evidence, citations, review flag, tokens, speed) for auditing.
 
-## Example question
+## How it works
 
-> When should a firm give customers information about a product?
+```
+question
+  → guard        block prompt-injection attempts
+  → retrieve     exact rule ID, or hybrid search (keywords + meaning) + cross-encoder rerank
+  → decline      if nothing relevant: "not covered", no AI call
+  → generate     Claude answers using ONLY the retrieved rules (JSON: answer, cited IDs, evidence level)
+  → verify       keep only citations that were actually retrieved
+  → review       flag partly supported / unverified / suspicious answers
+  → log          audit record
+```
 
-## Status
+Built with **Python, LangGraph, sentence-transformers, FastAPI** and the **Claude API**.
 
-🚧 Week 1: setting up the data and a simple search script.
+## Results
 
----
+![Report Card](docs/report-card.png)
 
-*This is not legal advice. FCA Handbook content © Financial Conduct Authority.*
+**Report Card**: all 30 test questions run through the full app. An answer only counts as correct if it cites a correct rule with a verified citation.
+
+| Area | Grade | Score |
+|---|---|---|
+| Accuracy | A | 91% (dev 86%, held-out 93%) |
+| Refusals (out-of-scope questions) | A | 100% |
+| Citations verified | A | 100% |
+
+- False refusals: 2 · Flagged for review: 20% · Avg answer: 2.0s, ~970 tokens · Declines: 0 tokens
+
+**Search experiments** (10 dev questions, then 20 held-out questions run once):
+
+| Method | Dev | Held-out |
+|---|---|---|
+| Word search | 7/10 | 13/20 |
+| Vector search | 5/10 | 16/20 |
+| BM25 | 6/10 | 11/20 |
+| Hybrid (word + vector) | 8/10 | 16/20 |
+| **Hybrid + rerank (used)** | **8/10** | **18/20** |
+
+**Known gaps:** wording gaps ("social media", "rush me into a product" don't match the rules' wording) and two-part questions, which are caught by the review flag rather than fixed in search.
+
+## Run it locally
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+echo "ANTHROPIC_API_KEY=your-key-here" > .env
+uvicorn api:api --reload
+```
+
+Then open http://127.0.0.1:8000
+
+## Tests
+
+```bash
+python3 -m pytest                          # code tests
+python3 run_evals.py                       # search comparison (dev set)
+python3 run_evals.py evals/heldout.csv     # held-out set
+python3 report_card.py                     # full Report Card
+```
+
+## Data
+
+`data/provisions.json`: the 15 provisions of PRIN 2A.5, each with its ID, type (rule or guidance), last-changed date, snapshot date and source URL.
+Source: [FCA Handbook, PRIN 2A](https://handbook.fca.org.uk/handbook/prin2a?date=25-09-2026).
+
+
+## Disclaimer
+
+This is a portfolio project. It is **not legal advice**. Always check the FCA Handbook and your own compliance team.

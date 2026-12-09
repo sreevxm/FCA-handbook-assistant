@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCA Notebook · Report Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* ---------- Palette A · Graph paper ---------- */
+:root {
+  --paper: #FBF7EE;
+  --grid: #EDE6D4;
+  --ink: #1F2A44;
+  --muted: #5B6477;
+  --primary: #2F4BCC;
+  --hl: #FFE27A;
+  --hl-soft: #FFF6CC;
+  --rule-bg: #DCE6FF;
+  --line: #D9CFB6;
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+a { color: var(--primary); }
+a:hover { color: var(--ink); }
+a:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.hidden { display: none !important; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Page frame ---------- */
+.top, main, .page-foot {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  background: #FFFFFF;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding-top: 16px;
+  padding-bottom: 40px;
+}
+
+h2 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ---------- Title ---------- */
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.back {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 6vw, 56px);
+  line-height: 1.05;
+}
+
+h1 span {
+  background: var(--hl);
+  padding: 0 8px;
+  border-radius: 4px;
+}
+
+.subtitle {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Loading / error message */
+#rc-status {
+  margin: 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+#rc-status.error {
+  align-self: flex-start;
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+#rc-data {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* ---------- Grades ---------- */
+.grades {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 160px;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.grade {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 22px;
+}
+
+.grade h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.grade-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+}
+
+.stamp {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 3px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 1;
+  background: var(--hl);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--ink);
+  rotate: -6deg;
+}
+
+.pct {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+.sets {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.grade .desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.mascot-spot {
+  align-self: end;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.mascot {
+  width: 150px;
+  height: auto;
+  overflow: visible;
+}
+
+/* ---------- Teacher's comment ---------- */
+.note {
+  position: relative;
+  align-self: flex-start;
+  max-width: 520px;
+  background: var(--hl-soft);
+  border: 2px solid var(--ink);
+  border-radius: 4px 14px 6px 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 16px 24px 18px;
+  rotate: -1.2deg;
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  translate: -50% 0;
+  width: 72px;
+  height: 20px;
+  background: rgba(220, 230, 255, .85);
+  border: 1.5px solid var(--ink);
+  rotate: 3deg;
+}
+
+.note-label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#comment {
+  margin: 0;
+  font-family: Caveat, "Bricolage Grotesque", cursive;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* ---------- At a glance ---------- */
+.glance {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.stat dt {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.stat dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.stat .big {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+  font-size: 26px;
+}
+
+.stat .small {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- What changed + Known gaps ---------- */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.panel.changed { box-shadow: 6px 6px 0 var(--ink); }
+.panel.gaps { border-style: dashed; }
+
+.panel-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.change {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1.5px dashed var(--line);
+}
+
+.change-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.change-vals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.val {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.val.before { color: var(--muted); }
+.val.after .num {
+  background: var(--hl);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+.mini {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 2px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.val.after .mini { background: var(--hl); }
+
+.fix {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--paper);
+  border-radius: 10px;
+}
+
+.gap {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-top: 1.5px dashed var(--line);
+}
+
+.gap-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.gap-q {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.gap-why {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.gaps-empty {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--line);
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.page-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+  padding-top: 8px;
+  padding-bottom: 32px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.page-foot strong { color: var(--ink); }
+
+/* ---------- Motion (calm; off for reduced motion) ---------- */
+@keyframes rise {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .top, .title, .page-foot { animation: rise .28s ease-out both; }
+  #rc-data:not(.hidden) > * { animation: rise .28s ease-out both; }
+  #rc-data > *:nth-child(2) { animation-delay: .03s; }
+  #rc-data > *:nth-child(3) { animation-delay: .06s; }
+  #rc-data > *:nth-child(4) { animation-delay: .09s; }
+  .grade, .mascot { transition: transform .2s var(--spring), box-shadow .2s ease; }
+  .grade:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+  .mascot:hover { transform: rotate(-4deg) translateY(-3px); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .grades { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mascot-spot { grid-column: 1 / -1; grid-row: 1; justify-content: flex-end; padding: 0; }
+  .mascot { width: 110px; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .top, main, .page-foot { padding-left: 16px; padding-right: 16px; }
+  .top { padding-top: 14px; padding-bottom: 14px; }
+  .logo { font-size: 19px; }
+  .pill { font-size: 12px; padding: 6px 10px; }
+  main, #rc-data { gap: 26px; }
+  main { padding-top: 4px; }
+  .subtitle { font-size: 13px; }
+  .grades { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .mascot { width: 92px; margin-bottom: -8px; }
+  .grade { padding: 16px; gap: 10px; }
+  .grade-row { gap: 14px; }
+  .stamp { width: 64px; height: 64px; font-size: 38px; }
+  .pct { font-size: 38px; }
+  .grade .desc { font-size: 15px; }
+  .note { max-width: 340px; padding: 14px 18px 16px; }
+  #comment { font-size: 30px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat { padding: 12px 14px; }
+  .stat .big { font-size: 22px; }
+  .panel { padding: 16px; }
+  .change { grid-template-columns: 1fr auto; }
+  .val { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="/">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="25" height="28" rx="4" fill="#FFE27A" stroke="#1F2A44" stroke-width="2"/><path d="M2 9h6M2 16h6M2 23h6" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/><path d="M13 12h11M13 18h8" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/></svg>
+    FCA Notebook
+  </a>
+  <span class="pill">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="#1F2A44" stroke-width="1.5"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="#1F2A44" stroke-width="1.5"/></svg>
+    Handbook as at 25 Sep 2026
+  </span>
+</header>
+
+<main>
+  <section class="title">
+    <a class="back" href="/"><span aria-hidden="true">←</span> Back to Ask</a>
+    <h1><span>Report Card</span></h1>
+    <p class="subtitle"><span id="questions">…</span> · <span id="run-date">…</span> · Handbook as at 25 Sep 2026</p>
+  </section>
+
+  <p id="rc-status" role="status" aria-live="polite">Loading the Report Card…</p>
+
+  <div id="rc-data" class="hidden">
+    <!-- Grades, with the Highlighter beside them -->
+    <section aria-labelledby="grades-h">
+      <h2 id="grades-h" class="visually-hidden">Grades</h2>
+      <div class="grades">
+        <article class="grade">
+          <h3>Accuracy</h3>
+          <p class="grade-row">
+            <span class="stamp" id="g-accuracy" aria-hidden="true"></span>
+            <span class="visually-hidden" id="g-accuracy-sr"></span>
+            <span class="pct" id="s-accuracy" aria-hidden="true"></span>
+          </p>
+          <p class="sets">dev <span id="s-dev"></span> · held-out <span id="s-heldout"></span></p>
+          <p class="desc">Cites a correct rule when the rules cover the question</p>
+        </article>
+        <article class="grade">
+          <h3>Refusals</h3>
+          <p class="grade-row">
+            <span class="stamp" id="g-refusals" aria-hidden="true"></span>
+            <span class="visually-hidden" id="g-refusals-sr"></span>
+            <span class="pct" id="s-refusals" aria-hidden="true"></span>
+          </p>
+          <p class="desc">Says ‘not covered’ instead of guessing</p>
+        </article>
+        <article class="grade">
+          <h3>Citations</h3>
+          <p class="grade-row">
+            <span class="stamp" id="g-citations" aria-hidden="true"></span>
+            <span class="visually-hidden" id="g-citations-sr"></span>
+            <span class="pct" id="s-citations" aria-hidden="true"></span>
+          </p>
+          <p class="desc">Every citation checked against the rules it was given</p>
+        </article>
+        <div class="mascot-spot">
+          <svg class="mascot" viewBox="0 0 160 190" role="img" aria-label="The Highlighter, a smiling yellow highlighter pen, proudly holding up the report card">
+            <path d="M128 6l3-7M146 16l7-4M150 36h8" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
+            <g transform="rotate(9 118 44)">
+              <rect x="92" y="14" width="54" height="62" rx="6" fill="#FFFFFF" stroke="#1F2A44" stroke-width="3"/>
+              <path d="M100 26h24" stroke="#5B6477" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="119" cy="52" r="15" fill="#FFE27A" stroke="#1F2A44" stroke-width="2.5"/>
+              <path d="M112 52.5l5 5 9-10" fill="none" stroke="#1F2A44" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g transform="rotate(-6 70 120)">
+              <path d="M95 104c10-6 14-18 14-32" fill="none" stroke="#1F2A44" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="109" cy="70" r="5" fill="#FFE27A" stroke="#1F2A44" stroke-width="2.5"/>
+              <path d="M45 106c-14 4-16 16-6 24" fill="none" stroke="#1F2A44" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="47" y="52" width="46" height="34" rx="12" fill="#FFFFFF" stroke="#1F2A44" stroke-width="3"/>
+              <path d="M63 52v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#1F2A44" stroke-width="3"/>
+              <rect x="44" y="84" width="52" height="78" rx="14" fill="#FFE27A" stroke="#1F2A44" stroke-width="3"/>
+              <path d="M44 96h52" stroke="#1F2A44" stroke-width="3"/>
+              <circle cx="61" cy="115" r="3.6" fill="#1F2A44"/>
+              <circle cx="80" cy="115" r="3.6" fill="#1F2A44"/>
+              <circle cx="62.2" cy="113.8" r="1.1" fill="#FFFFFF"/>
+              <circle cx="81.2" cy="113.8" r="1.1" fill="#FFFFFF"/>
+              <path d="M61 126q9.5 9 19 0" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="53" cy="124" r="4.5" fill="#F7C08A"/>
+              <circle cx="88" cy="124" r="4.5" fill="#F7C08A"/>
+              <path d="M56 162h28l-6 18h-16z" fill="#E9C24A" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <aside class="note" aria-label="Teacher’s comment">
+      <p class="note-label">Teacher’s comment</p>
+      <p id="comment"></p>
+    </aside>
+
+    <section class="glance" aria-labelledby="glance-h">
+      <h2 id="glance-h">At a glance</h2>
+      <dl class="stats">
+        <div class="stat">
+          <dt>False refusals</dt>
+          <dd><span class="big" id="s-false-refusals"></span></dd>
+        </div>
+        <div class="stat">
+          <dt>Flagged for human review</dt>
+          <dd><span class="big" id="s-review"></span></dd>
+        </div>
+        <div class="stat">
+          <dt>Average answer</dt>
+          <dd><span class="big" id="s-seconds"></span><span class="small" id="s-tokens"></span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="pair">
+      <!-- Static for now -->
+      <section class="panel changed" aria-labelledby="changed-h">
+        <div>
+          <h2 id="changed-h">What changed</h2>
+          <p class="panel-sub">Before <span aria-hidden="true">→</span> after</p>
+        </div>
+        <ul>
+          <li class="change">
+            <span class="change-name">Accuracy</span>
+            <span class="change-vals">
+              <span class="val before"><span class="mini" aria-hidden="true">B</span><span class="visually-hidden">Grade B,</span><span class="num">86%</span></span>
+              <span aria-hidden="true">→</span><span class="visually-hidden">to</span>
+              <span class="val after"><span class="mini" aria-hidden="true">A</span><span class="visually-hidden">Grade A,</span><span class="num">91%</span></span>
+            </span>
+          </li>
+          <li class="change">
+            <span class="change-name">False refusals</span>
+            <span class="change-vals">
+              <span class="val before"><span class="num">3</span></span>
+              <span aria-hidden="true">→</span><span class="visually-hidden">to</span>
+              <span class="val after"><span class="num">2</span></span>
+            </span>
+          </li>
+          <li class="change">
+            <span class="change-name">Review flags</span>
+            <span class="change-vals">
+              <span class="val before"><span class="num">27%</span></span>
+              <span aria-hidden="true">→</span><span class="visually-hidden">to</span>
+              <span class="val after"><span class="num">20%</span></span>
+            </span>
+          </li>
+        </ul>
+        <p class="fix">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M3 15l2.5-.6L14 5.9 12.1 4 3.6 12.5z" fill="#FFE27A" stroke="#1F2A44" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>Fixed a bug: rule IDs followed by a full stop weren’t recognised.</span>
+        </p>
+      </section>
+
+      <section class="panel gaps" aria-labelledby="gaps-h">
+        <h2 id="gaps-h">Known gaps</h2>
+        <ul id="gaps-list"></ul>
+        <p id="gaps-empty" class="gaps-empty hidden">No known gaps in this run.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="page-foot">
+  <span><strong>This is not legal advice.</strong></span>
+  <span>Source: FCA Handbook, PRIN 2A.5 (as at 25 Sep 2026)</span>
+</footer>
+
+<script>
+  // Fills the Report Card from GET /report-card. All data goes in with textContent.
+  const $ = (id) => document.getElementById(id);
+  const statusEl = $("rc-status");
+  const dataEl = $("rc-data");
+
+  function setText(id, value) {
+    $(id).textContent = value;
+  }
+
+  function fillGrade(key, letter, pct) {
+    setText("g-" + key, letter);
+    setText("s-" + key, pct + "%");
+    setText("g-" + key + "-sr", "Grade " + letter + ", " + pct + "%");
+  }
+
+  function formatRunDate(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return "";
+    return "run " + d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "short", year: "numeric", timeZone: "Europe/London",
+    });
+  }
+
+  const GAP_ICON = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="11" cy="11" r="9" fill="#FFFFFF" stroke="#1F2A44" stroke-width="1.8" stroke-dasharray="3.5 3"/><path d="M7 11h8" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  function gapRow(row) {
+    const li = document.createElement("li");
+    li.className = "gap";
+    li.insertAdjacentHTML("afterbegin", GAP_ICON); // fixed icon markup, no data in it
+
+    const text = document.createElement("span");
+    text.className = "gap-text";
+
+    const q = document.createElement("span");
+    q.className = "gap-q";
+    q.textContent = "“" + row.question + "”";
+
+    const why = document.createElement("span");
+    why.className = "gap-why";
+    why.textContent = row.evidence_level === "not_covered"
+      ? "Wording gap · answered ‘not covered’"
+      : "Answered ‘" + String(row.evidence_level || "unknown").replace(/_/g, " ") + "’";
+
+    text.append(q, why);
+    li.append(text);
+    return li;
+  }
+
+  function render(d) {
+    const s = d.scores;
+    const g = d.grades;
+
+    setText("questions", d.questions + " test questions");
+    setText("run-date", formatRunDate(d.date));
+
+    fillGrade("accuracy", g.accuracy, s.accuracy_pct);
+    fillGrade("refusals", g.refusals, s.refusals_pct);
+    fillGrade("citations", g.citations, s.citations_pct);
+    setText("s-dev", s.accuracy_by_set.dev + "%");
+    setText("s-heldout", s.accuracy_by_set.heldout + "%");
+
+    setText("comment", d.comment);
+
+    setText("s-false-refusals", String(s.false_refusals));
+    setText("s-review", s.review_rate_pct + "%");
+    setText("s-seconds", Number(s.avg_seconds).toFixed(1) + "s");
+    setText("s-tokens", s.avg_tokens + " tokens");
+
+    const gaps = (d.rows || []).filter((r) => r.in_scope && !r.correct);
+    const list = $("gaps-list");
+    list.replaceChildren(...gaps.map(gapRow));
+    $("gaps-empty").classList.toggle("hidden", gaps.length > 0);
+  }
+
+  async function load() {
+    try {
+      const res = await fetch("/report-card");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      render(await res.json());
+      statusEl.textContent = "";
+      statusEl.classList.add("hidden");
+      dataEl.classList.remove("hidden");
+    } catch (err) {
+      statusEl.textContent = "Couldn’t load the Report Card.";
+      statusEl.classList.add("error");
+      setText("questions", "—");
+      setText("run-date", "—");
+    }
+  }
+
+  load();
+</script>
+
+</body>
+</html>
