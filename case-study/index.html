@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FCA Notebook · UX case study</title>
+  <meta name="claude:search"
+    content="A UX case study for FCA Notebook, an assistant that answers UK Consumer Duty questions in plain English and shows the exact rule it used. The page reads like a page in a graph-paper notebook, with ink-outlined cards, highlighter yellow, rule and guidance tags and screenshots of the design boards. It covers the problem, users, flow, screens, visual design, iterations, test results and accessibility. A portfolio case study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Caveat:wght@600&display=swap">
+  <style>
+    /* VOICE: a designer's notebook, playful on the cover, calm and exact inside, like the product itself.
+   IDEA: the case study is a filled-in page of the FCA Notebook: graph paper, ink outlines, stickers, highlighter swipes.
+   PICTURE: the real design boards, framed as ink-outlined cards; the Welcome board leads the first screen.
+   COLOUR and TYPE: the product's own palette and faces (Bricolage, Inter, Plex Mono, Georgia, Caveat once).
+   LAYOUT: one column up to 1120px, section links on a sticky strip, cards on a 24px grid, stacking under 700px. */
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(#FBF7EE, #151B2B);
+      --grid: light-dark(#EDE6D4, #222A3E);
+      --ink: light-dark(#1F2A44, #F3EEE2);
+      --line: light-dark(#1F2A44, #C9C0AA);
+      --card: light-dark(#FFFFFF, #1D2436);
+      --muted: light-dark(#5B6477, #AEB5C4);
+      --pri: light-dark(#2F4BCC, #9DB0FF);
+      --shadow: light-dark(#1F2A44, #05070D);
+      --hl: #FFE27A;
+      --hls: light-dark(#FFF6CC, #3A3424);
+      --dash: light-dark(#C9C0AA, #4A5066);
+      --rb: #DCE6FF;
+      --rf: #1E3A8A;
+      --gb: #E3F4E8;
+      --gf: #1F6B3A;
+      --nb: light-dark(#FFF1E0, #3A2A18);
+      --nf: light-dark(#8A4600, #FFC48A)
+    }
+
+    :root[data-theme=light] {
+      color-scheme: light
+    }
+
+    :root[data-theme=dark] {
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    html {
+      scroll-padding-top: 72px;
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 16px/1.6 Inter, system-ui, sans-serif;
+      overflow-x: clip;
+      background-color: var(--paper);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px
+    }
+
+    a {
+      color: var(--pri)
+    }
+
+    a:hover {
+      color: var(--ink)
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--pri);
+      outline-offset: 3px
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      line-height: 1.1;
+      margin: 0;
+      text-wrap: balance
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 700
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 700
+    }
+
+    p {
+      margin: 0
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 max(4vw, 16px)
+    }
+
+    .band {
+      padding: clamp(40px, 6vw, 80px) 0;
+      border-top: 2px dashed var(--dash)
+    }
+
+    .kick {
+      display: block;
+      font: 600 14px Inter, sans-serif;
+      color: var(--muted);
+      margin-bottom: 10px
+    }
+
+    .lede {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 66ch;
+      margin-top: 14px
+    }
+
+    .mark {
+      background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 0/100% 100%;
+      color: #1F2A44;
+      padding: 0 6px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 5px 5px 0 var(--shadow);
+      padding: 22px
+    }
+
+    .soft {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 18px
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 28px
+    }
+
+    .g2 {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr))
+    }
+
+    .g3 {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr))
+    }
+
+    .mono {
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 500
+    }
+
+    .tag {
+      display: inline-block;
+      font: 600 12px Inter, sans-serif;
+      border-radius: 999px;
+      padding: 3px 10px;
+      white-space: nowrap
+    }
+
+    .tr {
+      background: var(--rb);
+      color: var(--rf)
+    }
+
+    .tg {
+      background: var(--gb);
+      color: var(--gf)
+    }
+
+    .tn {
+      background: var(--nb);
+      color: var(--nf);
+      border: 1.5px dashed var(--nf)
+    }
+
+    ul.list {
+      margin: 12px 0 0;
+      padding-left: 20px
+    }
+
+    ul.list li {
+      margin: 6px 0
+    }
+
+    /* Top strip */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      padding-bottom: 4px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 20px "Bricolage Grotesque", sans-serif
+    }
+
+    .pill {
+      font-size: 14px;
+      font-weight: 500;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px
+    }
+
+    nav.secs {
+      position: relative;
+      z-index: 5;
+      background: var(--paper);
+      border-block: 2px solid var(--line);
+      margin-top: 28px
+    }
+
+    nav.secs .scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 4px;
+      overflow: visible;
+      padding: 8px max(4vw, 16px);
+      max-width: 1120px;
+      margin: 0 auto;
+      scrollbar-width: thin
+    }
+
+    nav.secs a {
+      flex: none;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+      min-height: 40px;
+      display: flex;
+      align-items: center
+    }
+
+    nav.secs a:hover {
+      background: var(--hl);
+      color: #1F2A44
+    }
+
+    @media(min-width:900px) {
+      nav.secs {
+        position: sticky;
+        top: 0
+      }
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(28px, 5vw, 56px) clamp(40px, 6vw, 72px)
+    }
+
+    .sticks {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 28px
+    }
+
+    .s1 {
+      font: 800 clamp(44px, 7vw, 76px)/.95 "Bricolage Grotesque", sans-serif;
+      background: var(--hl);
+      color: #1F2A44;
+      border: 3px solid #1F2A44;
+      border-radius: 20px 28px 18px 26px;
+      padding: 4px 22px 10px;
+      box-shadow: 6px 6px 0 #1F2A44;
+      transform: rotate(-3deg)
+    }
+
+    .s2 {
+      font: 800 clamp(34px, 5.2vw, 56px)/1 "Bricolage Grotesque", sans-serif;
+      background: #1F2A44;
+      color: #FBF7EE;
+      border: 3px solid #1F2A44;
+      border-radius: 16px;
+      padding: 6px 20px 10px 14px;
+      margin: -12px 0 0 34px;
+      box-shadow: 6px 6px 0 #2F4BCC;
+      transform: rotate(2deg);
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .holes {
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .holes i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #FBF7EE
+    }
+
+    .thesis {
+      font: 700 clamp(28px, 4.2vw, 48px)/1.1 "Bricolage Grotesque", sans-serif;
+      max-width: 22ch;
+      text-wrap: balance
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 0;
+      margin-top: 30px;
+      padding: 0
+    }
+
+    .meta div {
+      padding: 14px 18px;
+      border-left: 2px dashed var(--dash)
+    }
+
+    .meta div:first-child {
+      border-left: 0
+    }
+
+    .meta dt {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .meta dd {
+      margin: 4px 0 0;
+      font-weight: 600
+    }
+
+    .shot {
+      margin: 36px 0 0
+    }
+
+    .frame {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 6px 6px 0 var(--shadow);
+      overflow: hidden
+    }
+
+    .frame .bar {
+      display: flex;
+      gap: 6px;
+      padding: 9px 12px;
+      border-bottom: 2px solid var(--line)
+    }
+
+    .frame .bar i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line)
+    }
+
+    .frame img {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    .scrolly {
+      max-height: 540px;
+      overflow-y: auto
+    }
+
+    figcaption {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 12px;
+      max-width: 80ch
+    }
+
+    /* Problem */
+    .prob {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start
+    }
+
+    .prob b {
+      font: 700 34px/1 "Bricolage Grotesque", sans-serif;
+      color: var(--pri)
+    }
+
+    /* Persona */
+    .persona {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 22px
+    }
+
+    .need {
+      font: 700 clamp(22px, 2.8vw, 28px)/1.25 "Bricolage Grotesque", sans-serif;
+      margin-top: 10px
+    }
+
+    dl.facts {
+      margin: 0;
+      display: grid;
+      gap: 12px
+    }
+
+    dl.facts dt {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted)
+    }
+
+    dl.facts dd {
+      margin: 2px 0 0
+    }
+
+    /* Flow */
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 10px;
+      margin-top: 28px
+    }
+
+    .step {
+      flex: 1 1 150px;
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 4px 4px 0 var(--shadow)
+    }
+
+    .step small,
+    .branch small {
+      display: block;
+      font: 500 12px "IBM Plex Mono", monospace;
+      color: var(--muted);
+      margin-bottom: 4px
+    }
+
+    .step b {
+      font-size: 16px
+    }
+
+    .arr {
+      align-self: center;
+      font: 700 22px Inter, sans-serif;
+      color: var(--pri)
+    }
+
+    .branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 16px;
+      margin-top: 22px
+    }
+
+    .branch {
+      border: 2px dashed var(--dash);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--card)
+    }
+
+    .branch.nc {
+      border-color: var(--nf);
+      background: var(--nb)
+    }
+
+    .branch p {
+      margin-top: 6px
+    }
+
+    @media(max-width:700px) {
+      .arr {
+        transform: rotate(90deg);
+        width: 100%;
+        text-align: center
+      }
+
+      .step {
+        flex-basis: 100%
+      }
+    }
+
+    /* Screens */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px
+    }
+
+    .tabs button {
+      font: 600 15px Inter, sans-serif;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer
+    }
+
+    .tabs button[aria-selected=true] {
+      background: var(--hl);
+      color: #1F2A44;
+      border-color: #1F2A44;
+      box-shadow: 3px 3px 0 var(--shadow)
+    }
+
+    .screen {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 22px;
+      margin-top: 22px;
+      align-items: start
+    }
+
+    .screen .scrolly {
+      max-height: 600px
+    }
+
+    .screen p.why {
+      margin-top: 12px;
+      max-width: 70ch
+    }
+
+    @media(max-width:760px) {
+      .screen {
+        grid-template-columns: 1fr
+      }
+
+      .screen .mob {
+        max-width: 300px;
+        margin: 0 auto;
+        width: 100%
+      }
+    }
+
+    /* Visual design */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px
+    }
+
+    th {
+      text-align: left;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--line)
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1.5px solid var(--grid);
+      vertical-align: middle
+    }
+
+    .sw {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid #1F2A44;
+      vertical-align: middle;
+      margin-right: 6px
+    }
+
+    .icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px
+    }
+
+    .icons figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 92px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .ic {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: #FBF7EE;
+      border: 2px solid #1F2A44
+    }
+
+    .stk {
+      border-radius: 50%;
+      font: 500 24px "IBM Plex Mono", monospace;
+      box-shadow: 3px 3px 0 #1F2A44
+    }
+
+    .mascot-card {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center
+    }
+
+    @media(max-width:600px) {
+      .mascot-card {
+        grid-template-columns: 1fr;
+        justify-items: center
+      }
+    }
+
+    .yes {
+      color: var(--gf)
+    }
+
+    .no {
+      color: var(--nf)
+    }
+
+    /* Iterations */
+    .iter {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 2px dashed var(--dash)
+    }
+
+    .iter:last-child {
+      border-bottom: 0
+    }
+
+    .before {
+      color: var(--muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--nf);
+      text-decoration-thickness: 2px
+    }
+
+    .iter .to {
+      font: 700 22px Inter, sans-serif;
+      color: var(--pri)
+    }
+
+    @media(max-width:600px) {
+      .iter {
+        grid-template-columns: 1fr
+      }
+
+      .iter .to {
+        transform: rotate(90deg);
+        width: max-content
+      }
+    }
+
+    /* Results */
+    .grades {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+      gap: 18px;
+      margin-top: 26px
+    }
+
+    .grade {
+      display: flex;
+      gap: 16px;
+      align-items: center
+    }
+
+    .stamp {
+      flex: none;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--hl);
+      color: #1F2A44;
+      border: 3px solid #1F2A44;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 800 32px "Bricolage Grotesque", sans-serif
+    }
+
+    .pct {
+      font: 500 clamp(30px, 4vw, 38px)/1 "IBM Plex Mono", monospace;
+      white-space: nowrap
+    }
+
+    .grade small {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px
+    }
+
+    .note {
+      font: 600 30px/1.1 Caveat, cursive;
+      background: var(--hls);
+      border: 2px solid var(--line);
+      border-radius: 4px;
+      padding: 12px 18px;
+      transform: rotate(-1.5deg);
+      display: inline-block;
+      margin-top: 22px;
+      box-shadow: 4px 4px 0 var(--shadow)
+    }
+
+    .note span {
+      display: block;
+      font: 600 12px Inter, sans-serif;
+      color: var(--muted);
+      margin-bottom: 2px
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+      gap: 14px;
+      margin-top: 22px
+    }
+
+    .stats .soft b {
+      display: block;
+      font: 500 26px "IBM Plex Mono", monospace;
+      white-space: nowrap
+    }
+
+    .stats .soft span {
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    .ba td:nth-child(n+2),
+    .ba th:nth-child(n+2) {
+      text-align: right;
+      white-space: nowrap
+    }
+
+    .exp td:nth-child(n+2),
+    .exp th:nth-child(n+2) {
+      white-space: nowrap
+    }
+
+    .meter {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .meter .t {
+      flex: 1;
+      height: 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      overflow: hidden;
+      min-width: 60px
+    }
+
+    .meter .f {
+      display: block;
+      height: 100%;
+      background: var(--pri)
+    }
+
+    .meter .n {
+      font: 500 14px "IBM Plex Mono", monospace;
+      width: 4.2em;
+      text-align: right
+    }
+
+    tr.used td {
+      font-weight: 600;
+      background: var(--hls)
+    }
+
+    .gaps {
+      border: 2px dashed var(--dash);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--card)
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+
+    /* Built */
+    .pipe {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 0;
+      list-style: none
+    }
+
+    .pipe li {
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: var(--card);
+      font-size: 14px
+    }
+
+    .arch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px
+    }
+
+    .nd {
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      padding: 9px 12px;
+      font: 500 15px "IBM Plex Mono", monospace;
+      box-shadow: 3px 3px 0 var(--shadow);
+      white-space: nowrap
+    }
+
+    .nd small {
+      display: block;
+      font: 400 12px/1.35 Inter, sans-serif;
+      color: var(--muted);
+      white-space: normal;
+      max-width: 17ch
+    }
+
+    .nd.ai {
+      background: var(--hls)
+    }
+
+    .nd.dec {
+      border-style: dashed;
+      border-color: var(--nf);
+      background: var(--nb);
+      color: var(--nf);
+      box-shadow: none
+    }
+
+    .nd.dec small {
+      color: var(--nf)
+    }
+
+    .arch .ar {
+      font: 700 20px Inter, sans-serif;
+      color: var(--pri);
+      flex: none
+    }
+
+    .fork {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      border-left: 2px solid var(--line);
+      padding: 4px 0 4px 16px
+    }
+
+    .lane {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative
+    }
+
+    .lane::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 50%;
+      width: 13px;
+      border-top: 2px solid var(--line)
+    }
+
+    .or {
+      font: 600 12px Inter, sans-serif;
+      color: var(--muted);
+      text-transform: lowercase
+    }
+
+    @media(max-width:960px) {
+
+      .arch,
+      .lane {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .arch .ar {
+        transform: rotate(90deg);
+        margin-left: 14px
+      }
+
+      .lane::before {
+        top: 22px
+      }
+    }
+
+    .pipe li b {
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 500;
+      margin-right: 6px
+    }
+
+    blockquote.own {
+      margin: 0;
+      font: 600 clamp(20px, 2.6vw, 26px)/1.4 "Bricolage Grotesque", sans-serif;
+      border-left: 6px solid var(--hl);
+      padding: 4px 0 4px 20px;
+      max-width: 46ch
+    }
+
+    footer {
+      border-top: 2px solid var(--line);
+      padding: 24px 0 40px;
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    footer strong {
+      color: var(--ink)
+    }
+
+    @media(prefers-reduced-motion:no-preference) {
+      .thesis .mark {
+        animation: swipe .9s cubic-bezier(.6, .1, .3, 1) .35s both
+      }
+
+      @keyframes swipe {
+        from {
+          background-size: 0% 100%
+        }
+
+        to {
+          background-size: 100% 100%
+        }
+      }
+
+      .tabs button {
+        transition: transform .2s cubic-bezier(.34, 1.56, .64, 1)
+      }
+
+      .tabs button:hover {
+        transform: translate(-2px, -2px)
+      }
+    }
+
+    @media(max-width:600px) {
+      table {
+        font-size: 13px
+      }
+
+      .meta div {
+        border-left: 0;
+        border-top: 2px dashed var(--dash)
+      }
+
+      .meta div:first-child {
+        border-top: 0
+      }
+
+      .stack thead {
+        display: none
+      }
+
+      .stack tr {
+        display: grid;
+        padding-block: 10px;
+        border-bottom: 1.5px solid var(--grid)
+      }
+
+      .stack td {
+        display: flow-root;
+        border: 0;
+        padding: 3px 0;
+        padding-inline-start: 8em;
+        text-align: start
+      }
+
+      .stack td::before {
+        content: attr(data-l);
+        float: inline-start;
+        width: 7.5em;
+        margin-inline-start: -8em;
+        white-space: normal;
+        color: var(--muted);
+        font-size: 12px
+      }
+
+      .stack td:empty {
+        display: none
+      }
+    }
+  </style>
+  <script>new MutationObserver(() => { for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '' } }).observe(document, { childList: true, subtree: true })</script>
+</head>
+
+<body>
+
+  <header class="wrap top">
+    <span class="logo"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true">
+        <rect x="5" y="3" width="25" height="28" rx="4" fill="#FFE27A" stroke="currentColor" stroke-width="2" />
+        <path d="M2 9h6M2 16h6M2 23h6M13 12h11M13 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>FCA Notebook</span>
+    <span class="pill">UX case study · Dec 2026</span>
+  </header>
+
+  <nav class="secs" aria-label="Sections">
+    <div class="scroll">
+      <a href="#problem">Problem</a><a href="#users">Users</a><a href="#goals">Goals</a><a href="#flow">User flow</a><a
+        href="#screens">Screens</a><a href="#visual">Visual design</a><a href="#decisions">Decisions</a><a
+        href="#iterations">Iterations</a><a href="#results">Results</a><a href="#a11y">Accessibility</a><a
+        href="#built">How it was built</a><a href="#next">Next steps</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="t">
+      <div class="sticks" aria-hidden="true"><span class="s1">FCA</span><span class="s2"><span
+            class="holes"><i></i><i></i><i></i></span>Notebook</span></div>
+      <h1 id="t" class="thesis"><span class="visually-hidden"
+          style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">FCA Notebook:
+        </span>Consumer Duty rules in plain English, <span class="mark">with the proof underneath.</span></h1>
+      <dl class="meta card">
+        <div>
+          <dt>Role</dt>
+          <dd>UX designer + AI engineer</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>Dec 2026</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>Python, LangGraph, Claude, Figma</dd>
+        </div>
+        <div>
+          <dt>Scope</dt>
+          <dd>FCA Handbook PRIN 2A.5 (as at 25 Sep 2026)</dd>
+        </div>
+      </dl>
+      <figure class="shot">
+        <div class="frame">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/Index.jpg" width="1280"
+            height="860"
+            alt="The Welcome screen: a yellow FCA sticker over a navy Notebook sticker, small R, G and § stickers, the tagline, and a round blue Open the notebook button on graph paper.">
+        </div>
+        <figcaption>The Welcome screen. The playful cover is the only loud screen in the product.</figcaption>
+      </figure>
+    </section>
+
+    <section class="band" id="problem" aria-labelledby="h-problem">
+      <div class="wrap">
+        <span class="kick">Problem</span>
+        <h2 id="h-problem">Finance teams need answers they can check, not answers that sound sure.</h2>
+        <div class="grid g3">
+          <div class="card prob"><b>1</b>
+            <p>The FCA Handbook is huge and hard to search.</p>
+          </div>
+          <div class="card prob"><b>2</b>
+            <p>General AI chatbots give confident answers with no proof.</p>
+          </div>
+          <div class="card prob"><b>3</b>
+            <p>In finance, a wrong answer is costly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="users" aria-labelledby="h-users">
+      <div class="wrap">
+        <span class="kick">Who it's for</span>
+        <h2 id="h-users">Compliance and product teams at UK financial firms.</h2>
+        <div class="persona" style="margin-top:28px">
+          <div class="card">
+            <span class="tag tn">Proto-persona (assumption, not research)</span>
+            <h3 style="margin-top:14px">A compliance or product team member</h3>
+            <dl class="facts" style="margin-top:16px">
+              <div>
+                <dt>Works at</dt>
+                <dd>A UK financial firm covered by the Consumer Duty</dd>
+              </div>
+              <div>
+                <dt>Gets stuck on</dt>
+                <dd>Finding the right rule in a huge Handbook, and trusting chatbot answers that come with no proof</dd>
+              </div>
+              <div>
+                <dt>Cares about</dt>
+                <dd>Being able to check every answer against the source, because a wrong answer is costly</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="card" style="background:var(--hls)">
+            <span class="kick" style="margin:0">Key need</span>
+            <p class="need">Show me the exact rule so I can check it.</p>
+            <p style="margin-top:14px;color:var(--muted);font-size:15px">This is the need the whole design answers. It
+              isn't a quote from a real user. No user research has been done yet; testing with real compliance staff is
+              a next step.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="goals" aria-labelledby="h-goals">
+      <div class="wrap">
+        <span class="kick">Goals &amp; success</span>
+        <h2 id="h-goals">Answers people can trust, because they can check them.</h2>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Goals</h3>
+            <ul class="list">
+              <li>Answers users can trust and check.</li>
+              <li>Every answer shows the rule ID, date, source and “This is not legal advice.”</li>
+              <li>Say “not covered” instead of guessing.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>How success is measured</h3>
+            <p style="margin-top:12px">The built-in <strong>Report Card</strong> grades the app on three things:</p>
+            <ul class="list">
+              <li><strong>Accuracy</strong>: cites a correct rule when the rules cover the question.</li>
+              <li><strong>Refusals</strong>: says “not covered” instead of guessing.</li>
+              <li><strong>Citations</strong>: every citation checked against the rules it was given.</li>
+            </ul>
+            <p style="margin-top:10px"><a href="#results">See the results</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="flow" aria-labelledby="h-flow">
+      <div class="wrap">
+        <span class="kick">User flow</span>
+        <h2 id="h-flow">One main path, three honest branches.</h2>
+        <ol class="flow" style="list-style:none;padding:0">
+          <li class="step"><small>Welcome</small><b>Open the notebook</b></li>
+          <li class="arr" aria-hidden="true">→</li>
+          <li class="step"><small>Ask</small><b>Ask a question</b></li>
+          <li class="arr" aria-hidden="true">→</li>
+          <li class="step"><small>Answer</small><b>Answer + evidence</b></li>
+          <li class="arr" aria-hidden="true">→</li>
+          <li class="step"><small>Evidence</small><b>Expand the exact wording</b></li>
+          <li class="arr" aria-hidden="true">→</li>
+          <li class="step"><small>Source</small><b>View on the FCA site</b></li>
+        </ol>
+        <div class="branches">
+          <div class="branch nc"><small>Branch · Not covered</small><b>What we found → Rephrase or ask something
+              else</b>
+            <p>No answer is given. The screen explains why.</p>
+          </div>
+          <div class="branch"><small>Branch · Needs human review</small><b>A flag and its reason, shown with the
+              answer</b>
+            <p>For partly supported, unverified or suspicious answers.</p>
+          </div>
+          <div class="branch"><small>Branch · Report Card</small><b>From the header button, or the mobile “Report”
+              tab</b>
+            <p>How well the app did on its 30 test questions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="screens" aria-labelledby="h-screens">
+      <div class="wrap">
+        <span class="kick">Key screens</span>
+        <h2 id="h-screens">Five screens, desktop and mobile.</h2>
+        <p class="lede">Taken from the design boards. Each frame scrolls.</p>
+        <div class="tabs" role="tablist" aria-label="Screens" id="tabs"></div>
+        <div id="panel" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <section class="band" id="visual" aria-labelledby="h-visual">
+      <div class="wrap">
+        <span class="kick">Visual design</span>
+        <h2 id="h-visual">A notebook you'd trust: paper, ink and one highlighter.</h2>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Colour</h3>
+            <div class="scroll" style="margin-top:12px">
+              <table class="stack">
+                <thead>
+                  <tr>
+                    <th>Role</th>
+                    <th>Colour</th>
+                  </tr>
+                </thead>
+                <tbody id="pal"></tbody>
+              </table>
+            </div>
+            <p style="margin-top:14px;font-size:15px">Why: notebook paper feel; blue for action and trust; colour-coded
+              R and G tags; warm orange for “not covered” (caution, not error). Text colours checked for WCAG AA
+              contrast.</p>
+          </div>
+          <div class="card">
+            <h3>Typography</h3>
+            <div class="scroll" style="margin-top:12px">
+              <table class="stack">
+                <thead>
+                  <tr>
+                    <th>Use</th>
+                    <th>Typeface</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Headings, logo</td>
+                    <td style="font:700 20px 'Bricolage Grotesque',sans-serif">Bricolage Grotesque</td>
+                  </tr>
+                  <tr>
+                    <td>Body text</td>
+                    <td style="font:400 16px Inter,sans-serif">Inter</td>
+                  </tr>
+                  <tr>
+                    <td>Rule IDs, numbers</td>
+                    <td class="mono">IBM Plex Mono · PRIN 2A.5.3R</td>
+                  </tr>
+                  <tr>
+                    <td>Exact rule quotes</td>
+                    <td style="font:16px Georgia,serif">Georgia (serif)</td>
+                  </tr>
+                  <tr>
+                    <td>Teacher's comment only</td>
+                    <td style="font:600 24px Caveat,cursive">Caveat</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:14px;font-size:15px">Why: playful headings, readable body, mono IDs feel precise, serif
+              quotes feel “official”, and one handwriting accent for the Report Card “teacher”.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <h3>Icons</h3>
+          <p style="margin-top:8px;font-size:15px">Hand-drawn feel, thick ink outlines, flat fills.</p>
+          <div class="icons">
+            <figure><span class="ic"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+                  <rect x="5" y="3" width="25" height="28" rx="4" fill="#FFE27A" stroke="#1F2A44" stroke-width="2" />
+                  <path d="M2 9h6M2 16h6M2 23h6M13 12h11M13 18h8" stroke="#1F2A44" stroke-width="2"
+                    stroke-linecap="round" />
+                </svg></span>Notebook logo</figure>
+            <figure><span class="ic stk" style="background:#DCE6FF;color:#1E3A8A">R</span>Rule sticker</figure>
+            <figure><span class="ic stk" style="background:#E3F4E8;color:#1F6B3A">G</span>Guidance sticker</figure>
+            <figure><span class="ic"
+                style="background:#fff;color:#2F4BCC;font:30px Georgia,serif;box-shadow:3px 3px 0 #1F2A44;rotate:8deg">§</span>Section
+              sticker</figure>
+            <figure><span class="ic"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+                  <path d="M15 4L27 25H3z" fill="#FFF1E0" stroke="#1F2A44" stroke-width="2.4" stroke-linejoin="round" />
+                  <path d="M15 12v6" stroke="#1F2A44" stroke-width="2.6" stroke-linecap="round" />
+                  <circle cx="15" cy="21.5" r="1.6" fill="#1F2A44" />
+                </svg></span>Warning</figure>
+            <figure><span class="ic"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+                  <path d="M6 3h11l5 5v12H6z" fill="#fff" stroke="#1F2A44" stroke-width="2.2" stroke-linejoin="round" />
+                  <circle cx="19" cy="20" r="5" fill="#FFE27A" stroke="#1F2A44" stroke-width="2.2" />
+                  <path d="M22.5 23.5L27 28" stroke="#1F2A44" stroke-width="2.6" stroke-linecap="round" />
+                </svg></span>Search document</figure>
+            <figure><span class="ic"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+                  <path d="M12 6H6v16h16v-6" fill="none" stroke="#1F2A44" stroke-width="2.4" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M16 4h8v8M24 4L13 15" fill="none" stroke="#2F4BCC" stroke-width="2.4" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></span>External link</figure>
+            <figure><span class="ic"><svg width="28" height="28" viewBox="0 0 22 22" aria-hidden="true">
+                  <rect x="4" y="3" width="14" height="16" rx="2" fill="#fff" stroke="#1F2A44" stroke-width="2" />
+                  <circle cx="11" cy="12" r="3.6" fill="#FFE27A" stroke="#1F2A44" stroke-width="1.8" />
+                  <path d="M7.5 6.5h7" stroke="#1F2A44" stroke-width="2" stroke-linecap="round" />
+                </svg></span>Report card</figure>
+          </div>
+        </div>
+        <div class="card mascot-card" style="margin-top:18px">
+          <svg width="160" height="190" viewBox="0 0 160 190" role="img"
+            aria-label="The Highlighter: a smiling yellow highlighter pen holding up a report card"
+            style="overflow:visible">
+            <path d="M128 6l3-7M146 16l7-4M150 36h8" stroke="#1F2A44" stroke-width="3" stroke-linecap="round" />
+            <g transform="rotate(9 118 44)">
+              <rect x="92" y="14" width="54" height="62" rx="6" fill="#FFFFFF" stroke="#1F2A44" stroke-width="3" />
+              <path d="M100 26h24" stroke="#5B6477" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="119" cy="52" r="15" fill="#FFE27A" stroke="#1F2A44" stroke-width="2.5" />
+              <path d="M112 52l5 5 9-10" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </g>
+            <g transform="rotate(-6 70 120)">
+              <path d="M95 104c10-6 14-18 14-32" fill="none" stroke="#1F2A44" stroke-width="3.5"
+                stroke-linecap="round" />
+              <circle cx="109" cy="70" r="5" fill="#FFE27A" stroke="#1F2A44" stroke-width="2.5" />
+              <path d="M45 106c-14 4-16 16-6 24" fill="none" stroke="#1F2A44" stroke-width="3.5"
+                stroke-linecap="round" />
+              <rect x="47" y="52" width="46" height="34" rx="12" fill="#FFFFFF" stroke="#1F2A44" stroke-width="3" />
+              <path d="M63 52v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#1F2A44" stroke-width="3" />
+              <rect x="44" y="84" width="52" height="78" rx="14" fill="#FFE27A" stroke="#1F2A44" stroke-width="3" />
+              <path d="M44 96h52" stroke="#1F2A44" stroke-width="3" />
+              <circle cx="61" cy="115" r="3.6" fill="#1F2A44" />
+              <circle cx="80" cy="115" r="3.6" fill="#1F2A44" />
+              <circle cx="62.2" cy="113.8" r="1.1" fill="#FFFFFF" />
+              <circle cx="81.2" cy="113.8" r="1.1" fill="#FFFFFF" />
+              <path d="M61 126q9.5 9 19 0" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round" />
+              <circle cx="53" cy="124" r="4.5" fill="#F7C08A" />
+              <circle cx="88" cy="124" r="4.5" fill="#F7C08A" />
+              <path d="M56 162h28l-6 18h-16z" fill="#E9C24A" stroke="#1F2A44" stroke-width="3"
+                stroke-linejoin="round" />
+            </g>
+          </svg>
+          <div>
+            <h3>The mascot: the Highlighter</h3>
+            <p style="margin-top:10px">A yellow highlighter (#FFE27A) with ink outlines. It comes from the app's core
+              action: the Answer screen highlights the exact words the answer relies on.</p>
+            <p style="margin-top:10px"><strong>Why not an owl or a paperclip?</strong> Owls are overused for “wise”
+              apps, and a paperclip reads as Clippy.</p>
+            <ul class="list">
+              <li><strong class="yes">Appears on:</strong> Welcome, empty states, loading, Not covered, Report Card.
+              </li>
+              <li><strong class="no">Never next to</strong> answers, citations or evidence. Trust matters most there.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="decisions" aria-labelledby="h-dec">
+      <div class="wrap">
+        <span class="kick">Key design decisions</span>
+        <h2 id="h-dec">Every decision points back to “can I check it?”</h2>
+        <div class="grid g3" id="dec"></div>
+      </div>
+    </section>
+
+    <section class="band" id="iterations" aria-labelledby="h-iter">
+      <div class="wrap">
+        <span class="kick">Iterations</span>
+        <h2 id="h-iter">What changed, before → after.</h2>
+        <div class="card" style="margin-top:28px" id="iter"></div>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="scrolly" tabindex="0" aria-label="Live Answer screen, scrollable"><img src="img/AnswerLive.jpg"
+                width="1280" height="1500" loading="lazy"
+                alt="The live Answer screen: a Partly supported badge, a Needs human review flag, the short answer, and evidence cards for PRIN 2A.5.6R, 2A.5.8R and 2A.5.3R, the first opened to show its Handbook wording.">
+            </div>
+          </div>
+          <figcaption>After: the live build answering a real question. The rule wording in the evidence card is the
+            Handbook text from the app's data, not design copy.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="results" aria-labelledby="h-res">
+      <div class="wrap">
+        <span class="kick">Results</span>
+        <h2 id="h-res">The Report Card: three A grades on 30 test questions.</h2>
+        <p class="lede">The Report Card is built into the app. It runs all 30 test questions through the full app: 22
+          answerable and 8 out-of-scope. An answer only counts as correct if it cites a correct rule with a verified
+          citation.</p>
+        <div class="grades">
+          <div class="card grade"
+            aria-label="Accuracy: Grade A, 91%, 20 of 22 answerable questions; dev 6 of 7, held-out 14 of 15"><span
+              class="stamp" aria-hidden="true">A</span>
+            <div aria-hidden="true"><span class="kick" style="margin:0">Accuracy</span><span
+                class="pct">91%</span><small><strong>20 of 22</strong> answerable questions</small><small
+                class="mono">dev 6/7 · held-out 14/15</small></div>
+          </div>
+          <div class="card grade" aria-label="Refusals: Grade A, 100%, 8 of 8 out-of-scope questions"><span
+              class="stamp" aria-hidden="true">A</span>
+            <div aria-hidden="true"><span class="kick" style="margin:0">Refusals</span><span
+                class="pct">100%</span><small><strong>8 of 8</strong> out-of-scope questions</small><small>Says “not
+                covered” instead of guessing</small></div>
+          </div>
+          <div class="card grade" aria-label="Citations: Grade A, 100%"><span class="stamp" aria-hidden="true">A</span>
+            <div aria-hidden="true"><span class="kick" style="margin:0">Citations</span><span
+                class="pct">100%</span><small>Every citation checked</small></div>
+          </div>
+        </div>
+        <p class="note"><span>Teacher's comment, generated from the grades</span>Excellent across the board.</p>
+        <div class="stats">
+          <div class="soft"><b>2</b><span>False refusals</span></div>
+          <div class="soft"><b>20%</b><span>Flagged for human review</span></div>
+          <div class="soft"><b>2.0s</b><span>Average answer</span></div>
+          <div class="soft"><b>973</b><span>Average tokens</span></div>
+          <div class="soft"><b>0 tokens</b><span>Declines (no AI call)</span></div>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Before → after the rule-ID bug fix</h3>
+            <p style="margin-top:8px;font-size:15px;color:var(--muted)">Rule IDs followed by a full stop weren't
+              recognised.</p>
+            <div class="scroll" style="margin-top:10px">
+              <table class="ba">
+                <thead>
+                  <tr>
+                    <th>Measure</th>
+                    <th>Before</th>
+                    <th>After</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Accuracy</td>
+                    <td>B · 86%</td>
+                    <td><strong>A · 91%</strong></td>
+                  </tr>
+                  <tr>
+                    <td>False refusals</td>
+                    <td>3</td>
+                    <td><strong>2</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Flagged for review</td>
+                    <td>27%</td>
+                    <td><strong>20%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="gaps">
+            <h3>Known gaps</h3>
+            <ul class="list">
+              <li><strong>Wording gaps</strong>: “social media” and “rush me into a product” don't match the rules'
+                wording.</li>
+              <li><strong>Two-part questions</strong>.</li>
+            </ul>
+            <p style="margin-top:10px;font-size:15px;color:var(--muted)">Shown openly on the Report Card, in a calm
+              dashed card rather than red.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <h3>Search experiments</h3>
+          <p style="margin-top:8px;font-size:15px;color:var(--muted)">Correct rule found: 10 dev questions, then 20
+            held-out questions run once.</p>
+          <div class="scroll" style="margin-top:12px">
+            <table class="exp stack">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Dev (/10)</th>
+                  <th>Held-out (/20)</th>
+                </tr>
+              </thead>
+              <tbody id="exp"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="a11y" aria-labelledby="h-a11y">
+      <div class="wrap">
+        <span class="kick">Accessibility</span>
+        <h2 id="h-a11y">Readable without colour, usable without a mouse.</h2>
+        <div class="grid g3">
+          <div class="card">
+            <h3>Focus outlines</h3>
+            <p style="margin-top:8px">A clear blue outline on every link and button.</p>
+          </div>
+          <div class="card">
+            <h3>44px buttons</h3>
+            <p style="margin-top:8px">Touch targets at least 44px high.</p>
+          </div>
+          <div class="card">
+            <h3>Reduced motion</h3>
+            <p style="margin-top:8px">Entrance and hover motion switch off when the device asks for less motion.</p>
+          </div>
+          <div class="card">
+            <h3>Contrast checks</h3>
+            <p style="margin-top:8px">Text colours checked for WCAG AA contrast.</p>
+          </div>
+          <div class="card">
+            <h3>Grades read aloud</h3>
+            <p style="margin-top:8px">Screen readers hear “Grade A, 91%”.</p>
+          </div>
+          <div class="card">
+            <h3>Not colour alone</h3>
+            <p style="margin-top:8px">Letters and numbers carry the meaning: R and G tags, grade letters, percentages.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="built" aria-labelledby="h-built">
+      <div class="wrap">
+        <span class="kick">How it was built</span>
+        <h2 id="h-built">Directed, tested and decided by me.</h2>
+        <blockquote class="own" style="margin-top:24px">Built with the help of AI coding and design tools. I directed
+          the project, tested every change and made the design and engineering decisions.</blockquote>
+        <div class="card" style="margin-top:28px">
+          <h3>What happens to a question</h3>
+          <div class="arch" role="img"
+            aria-label="Architecture: guard, then retrieve by exact rule ID or hybrid search plus rerank. Then either decline with no AI call, or generate with Claude, verify citations, review, and log.">
+            <div class="nd">guard</div><span class="ar" aria-hidden="true">→</span>
+            <div class="nd">retrieve<small>exact ID or hybrid search + rerank</small></div><span class="ar"
+              aria-hidden="true">→</span>
+            <div class="fork">
+              <div class="lane">
+                <div class="nd dec">decline<small>no AI call</small></div>
+              </div>
+              <span class="or">or</span>
+              <div class="lane">
+                <div class="nd ai">generate<small>Claude</small></div><span class="ar" aria-hidden="true">→</span>
+                <div class="nd">verify<small>citations</small></div><span class="ar" aria-hidden="true">→</span>
+                <div class="nd">review</div><span class="ar" aria-hidden="true">→</span>
+                <div class="nd">log</div>
+              </div>
+            </div>
+          </div>
+          <ol class="pipe" style="margin-top:22px">
+            <li><b>guard</b>block prompt-injection attempts like “ignore your rules”</li>
+            <li><b>retrieve</b>exact rule ID, or hybrid search + rerank</li>
+            <li><b>decline</b>if nothing relevant: “not covered”, no AI call</li>
+            <li><b>generate</b>Claude answers using only the retrieved rules</li>
+            <li><b>verify</b>keep only citations that were retrieved</li>
+            <li><b>review</b>flag partly supported or suspicious answers</li>
+            <li><b>log</b>audit record</li>
+          </ol>
+          <p style="margin-top:14px;font-size:15px;color:var(--muted)">Python, LangGraph, sentence-transformers, FastAPI
+            and the Claude API.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="next" aria-labelledby="h-next">
+      <div class="wrap">
+        <span class="kick">What I learned &amp; next steps</span>
+        <h2 id="h-next">Proof has to hold up on screen and in the data.</h2>
+        <div class="grid g2">
+          <div class="card">
+            <h3>What I learned</h3>
+            <ul class="list">
+              <li>Design copy can look like real rules. Rule wording now comes only from the Handbook data.</li>
+              <li>A small parsing bug moved accuracy from B to A. Testing the whole app, not just search, found it.</li>
+              <li>Boards and live pages drift apart. Comparing them side by side kept the build true to the design.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Next steps</h3>
+            <ul class="list">
+              <li>More Handbook sections</li>
+              <li>A second dated snapshot</li>
+              <li>Linked rules</li>
+              <li>Quiz</li>
+              <li>User testing with real compliance staff</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>This is not legal advice.</strong> FCA Notebook is a portfolio project. Source: FCA Handbook, PRIN 2A.5
+        (as at 25 Sep 2026).</p>
+    </div>
+  </footer>
+
+  <script>
+    {
+      const pal = [["Paper background", "#FBF7EE"], ["Grid lines", "#EDE6D4"], ["Ink (main text, borders)", "#1F2A44"], ["Muted text", "#5B6477"], ["Primary action / links", "#2F4BCC"], ["Highlight / logo", "#FFE27A"], ["Rule tag", "#DCE6FF", "#1E3A8A"], ["Guidance tag", "#E3F4E8", "#1F6B3A"], ["Not covered", "#FFF1E0", "#8A4600"]];
+      document.getElementById('pal').innerHTML = pal.map(([r, a, b]) => `<tr><td>${r}</td><td><span class="sw" style="background:${a}"></span>${b ? `<span class="sw" style="background:${b}"></span>` : ''}<span class="mono" style="font-size:14px">${a}${b ? ' / ' + b : ''}</span></td></tr>`).join('');
+
+      const dec = [["Answer first, evidence underneath", "The short answer sits at the top; every rule it used sits right below it."], ["R vs G tags", "Explain binding rules versus guidance at a glance."], ["“Not covered” explains why", "Instead of guessing, the screen says the rules don't answer it."], ["Playful welcome, calm answers", "Stickers and motion on the cover; quiet, steady answer pages."], ["Mascot kept away from answers", "The Highlighter never sits beside answers, citations or evidence."], ["Known gaps shown openly", "The Report Card lists them in a calm dashed card, not red."]];
+      document.getElementById('dec').innerHTML = dec.map(([h, p]) => `<div class="card"><h3>${h}</h3><p style="margin-top:8px">${p}</p></div>`).join('');
+
+      const iter = [["Made-up rule wording", "Real FCA text"], ["Constant background motion", "Calm pages"], ["Quiz citing the wrong rule", "Corrected to <span class=\"mono\">PRIN 2A.5.2G</span>"], ["<span class=\"mono\">PRIN 2A.5.4G</span>", "<span class=\"mono\">PRIN 2A.5.4R</span> with the Rule tag <span class=\"tag tr\">R · Rule</span>"], ["First live page didn't match the designs", "Rebuilt to match the boards"]];
+      document.getElementById('iter').innerHTML = iter.map(([b, a]) => `<div class="iter"><span class="before">${b}</span><span class="to" aria-label="became">→</span><strong>${a}</strong></div>`).join('');
+
+      const exp = [["Word search", 7, 13], ["Vector search", 5, 16], ["BM25", 6, 11], ["Hybrid (word + vector)", 8, 16], ["Hybrid + rerank (used)", 8, 18]];
+      const m = (v, t) => `<div class="meter"><span class="t"><span class="f" style="width:${v / t * 100}%"></span></span><span class="n">${v}/${t}</span></div>`;
+      document.getElementById('exp').innerHTML = exp.map(([n, d, h], i) => `<tr${i === 4 ? ' class="used"' : ''}><td>${n}</td><td>${m(d, 10)}</td><td>${m(h, 20)}</td></tr>`).join('');
+
+      const ph = ' Rule wording and dates on the boards are placeholders; the live build fills them from the Handbook data.';
+      const S = [
+        { id: "welcome", n: "Welcome", d: [1280, 860], m: [780, 1688], why: "A playful cover that says what the product does in one line, with one clear way in." },
+        { id: "ask", n: "Ask", d: [1280, 1180], m: [780, 3400], why: "One question box, three example questions to start from, and a three-step promise: answer first, proof underneath, honest gaps." },
+        { id: "answer", n: "Answer", d: [1280, 1700], m: [780, 3000], why: "Evidence level first, then the short answer, then each rule with its ID, tag, date, exact wording and FCA link." + ph },
+        { id: "notcovered", n: "Not covered", d: [1280, 1300], m: [780, 2400], why: "No answer and no guess. It says what was searched and why the rules don't answer the question, then offers what to do next." + ph },
+        { id: "report", n: "Report Card", d: [1280, 1300], m: [780, 2800], why: "The app's own test results: three grades, the numbers behind them, what changed, and known gaps." }];
+      const file = { welcome: "Index", ask: "Main", answer: "Answer", notcovered: "NotCovered", report: "ReportCard" };
+      const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+      tabs.innerHTML = S.map((s, i) => `<button role="tab" id="tab-${s.id}" aria-controls="panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${s.n}</button>`).join('');
+      function show(i, focus) {
+        const s = S[i], f = file[s.id];
+        [...tabs.children].forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1 });
+        if (focus) tabs.children[i].focus();
+        panel.setAttribute('aria-labelledby', 'tab-' + s.id);
+        panel.innerHTML = `<div class="screen"><figure style="margin:0"><div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="scrolly" tabindex="0" aria-label="${s.n}, desktop board, scrollable"><img src="img/${f}.jpg" width="${s.d[0]}" height="${s.d[1]}" alt="${s.n} screen, desktop design board"></div></div><figcaption>Desktop · 1280px board</figcaption></figure><figure class="mob" style="margin:0"><div class="frame" style="border-radius:26px"><div class="scrolly" tabindex="0" aria-label="${s.n}, mobile board, scrollable"><img src="img/${f}-mobile.jpg" width="${s.m[0]}" height="${s.m[1]}" alt="${s.n} screen, mobile design board"></div></div><figcaption>Mobile · 390px board</figcaption></figure></div><p class="why">${s.why}</p>`;
+      }
+      tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show([...tabs.children].indexOf(b)) });
+      tabs.addEventListener('keydown', e => {
+        const i = [...tabs.children].findIndex(b => b.getAttribute('aria-selected') === 'true');
+        if (e.key === 'ArrowRight') { e.preventDefault(); show((i + 1) % S.length, true) } if (e.key === 'ArrowLeft') { e.preventDefault(); show((i + S.length - 1) % S.length, true) }
+      });
+      show(0);
+    }
+  </script>
+</body>
+
+</html>
