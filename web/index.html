@@ -1,299 +1,655 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>FCA Notebook · Ask</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap"
-        rel="stylesheet">
-    <style>
-        /* Your palette */
-        :root {
-            --paper: #FBF7EE;
-            --grid: #EDE6D4;
-            --ink: #1F2A44;
-            --muted: #5B6477;
-            --primary: #2F4BCC;
-            --hl: #FFE27A;
-            --rule-bg: #DCE6FF;
-            --rule-fg: #1E3A8A;
-            --guide-bg: #E3F4E8;
-            --guide-fg: #1F6B3A;
-            --nc-bg: #FFF1E0;
-            --nc-fg: #8A4600;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCA Notebook · Ask</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* ---------- Palette A · Graph paper ---------- */
+:root {
+  --paper: #FBF7EE;
+  --grid: #EDE6D4;
+  --ink: #1F2A44;
+  --muted: #5B6477;
+  --primary: #2F4BCC;
+  --primary-dark: #2440B8;
+  --hl: #FFE27A;
+  --hl-soft: #FFF6CC;
+  --rule-bg: #DCE6FF;
+  --rule-fg: #1E3A8A;
+  --guide-bg: #E3F4E8;
+  --guide-fg: #1F6B3A;
+  --nc-bg: #FFF1E0;
+  --nc-fg: #8A4600;
+  --line: #D9CFB6;
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
 
-        * {
-            box-sizing: border-box;
-        }
+* { box-sizing: border-box; }
 
-        body {
-            margin: 0;
-            font-family: Inter, system-ui, sans-serif;
-            color: var(--ink);
-            background: var(--paper);
-            background-image: linear-gradient(var(--grid) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-            background-size: 24px 24px;
-        }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
 
-        main {
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 32px 20px 64px;
-        }
+a { color: var(--primary); }
+a:hover { color: var(--ink); }
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+textarea:focus,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
 
-        .logo {
-            font-family: "Bricolage Grotesque", sans-serif;
-            font-weight: 800;
-            font-size: 22px;
-        }
+.hidden { display: none !important; }
 
-        .pill {
-            font-size: 13px;
-            border: 2px solid var(--ink);
-            border-radius: 999px;
-            padding: 4px 12px;
-            background: #fff;
-        }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
-        h1 {
-            font-family: "Bricolage Grotesque", sans-serif;
-            font-size: 40px;
-            margin: 32px 0 8px;
-        }
+/* ---------- Page frame ---------- */
+.top,
+main,
+.page-foot {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
 
-        h1 mark {
-            background: var(--hl);
-            padding: 0 6px;
-            color: inherit;
-        }
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
 
-        h2 {
-            font-family: "Bricolage Grotesque", sans-serif;
-            font-size: 20px;
-            margin: 24px 0 0;
-        }
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--ink);
+  text-decoration: none;
+}
 
-        .card {
-            background: #fff;
-            border: 2px solid var(--ink);
-            border-radius: 14px;
-            box-shadow: 4px 4px 0 var(--ink);
-            padding: 20px;
-            margin-top: 20px;
-        }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  background: #FFFFFF;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
 
-        textarea {
-            width: 100%;
-            min-height: 90px;
-            font: inherit;
-            font-size: 16px;
-            margin-top: 8px;
-            border: 2px solid var(--ink);
-            border-radius: 10px;
-            padding: 12px;
-            resize: vertical;
-            background: var(--paper);
-        }
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 16px;
+  padding-bottom: 40px;
+}
 
-        textarea:focus,
-        button:focus-visible,
-        a:focus-visible,
-        summary:focus-visible {
-            outline: 3px solid var(--primary);
-            outline-offset: 2px;
-        }
+/* ---------- Ask state ---------- */
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
 
-        .row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 12px;
-            align-items: center;
-        }
+.intro-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
 
-        button {
-            font: inherit;
-            font-weight: 600;
-            cursor: pointer;
-            border: 2px solid var(--ink);
-            border-radius: 10px;
-            min-height: 44px;
-            padding: 0 18px;
-        }
+.scope {
+  align-self: flex-start;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  background: var(--rule-bg);
+  color: var(--rule-fg);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
 
-        button:disabled {
-            opacity: .6;
-            cursor: wait;
-        }
+h1 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: clamp(34px, 6vw, 52px);
+  line-height: 1.05;
+}
 
-        .primary {
-            background: var(--primary);
-            color: #fff;
-        }
+h1 mark {
+  background: var(--hl);
+  color: inherit;
+  padding: 0 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 
-        .chip {
-            background: #fff;
-            font-weight: 400;
-            font-size: 14px;
-        }
+.lede {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+}
 
-        .badge {
-            display: inline-block;
-            font-weight: 600;
-            font-size: 14px;
-            padding: 4px 12px;
-            border-radius: 999px;
-            border: 2px solid currentColor;
-        }
+/* The Highlighter: only on the empty / ask state */
+.mascot {
+  flex: none;
+  width: 132px;
+  height: auto;
+  overflow: visible;
+}
+body:has(#result:not(.hidden)) .mascot { display: none; }
 
-        .fully_supported {
-            background: var(--guide-bg);
-            color: var(--guide-fg);
-        }
+.card {
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 20px;
+}
 
-        .partly_supported {
-            background: var(--hl);
-            color: var(--ink);
-        }
+#ask-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 
-        .not_covered,
-        .blocked {
-            background: var(--nc-bg);
-            color: var(--nc-fg);
-        }
+#ask-form label {
+  font-weight: 600;
+  font-size: 15px;
+}
 
-        .flag {
-            margin-top: 12px;
-            padding: 10px 14px;
-            border-radius: 10px;
-            background: var(--nc-bg);
-            color: var(--nc-fg);
-            border: 2px dashed currentColor;
-        }
+textarea {
+  width: 100%;
+  min-height: 104px;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+textarea::placeholder { color: var(--muted); }
 
-        .answer {
-            font-size: 18px;
-            line-height: 1.55;
-            margin: 14px 0 0;
-        }
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
 
-        .missing {
-            color: var(--muted);
-            margin-top: 10px;
-        }
+.hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
 
-        .source {
-            border: 2px solid var(--ink);
-            border-radius: 12px;
-            padding: 14px;
-            margin-top: 12px;
-            background: var(--paper);
-        }
+button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
 
-        .source-head {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
+#ask-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 16px;
+  color: #FFFFFF;
+  background: var(--primary);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
 
-        .id {
-            font-family: "IBM Plex Mono", monospace;
-            font-weight: 500;
-        }
+#ask-btn:disabled {
+  opacity: .65;
+  cursor: wait;
+}
 
-        .tag {
-            font-size: 12px;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 6px;
-        }
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
-        .tag.rule {
-            background: var(--rule-bg);
-            color: var(--rule-fg);
-        }
+.examples-label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
 
-        .tag.guidance {
-            background: var(--guide-bg);
-            color: var(--guide-fg);
-        }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
-        .date {
-            font-size: 13px;
-            color: var(--muted);
-        }
+.chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+}
 
-        summary {
-            cursor: pointer;
-            margin-top: 10px;
-            color: var(--primary);
-            font-weight: 600;
-        }
+#status {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: 15px;
+  color: var(--muted);
+}
+#status:empty { min-height: 0; margin-top: -24px; }
 
-        blockquote {
-            font-family: Georgia, serif;
-            margin: 10px 0 0;
-            padding-left: 12px;
-            border-left: 4px solid var(--hl);
-            line-height: 1.5;
-        }
+/* ---------- Answer state (filled by your script) ---------- */
+#result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 22px;
+}
 
-        a {
-            color: var(--primary);
-        }
+#result > h2,
+#result h2 {
+  margin: 8px 0 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+}
 
-        .foot {
-            font-size: 13px;
-            color: var(--muted);
-            margin-top: 18px;
-        }
+/* Evidence level: icon + label + one-line explanation, never colour alone */
+.badge {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
 
-        .hidden {
-            display: none;
-        }
-    </style>
+.badge::before {
+  content: "";
+  grid-row: 1 / span 2;
+  width: 26px;
+  height: 26px;
+  background-repeat: no-repeat;
+  background-size: 26px 26px;
+}
+
+.badge::after {
+  grid-column: 2;
+  margin-top: 4px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.badge.fully_supported {
+  background: var(--guide-bg);
+  color: var(--guide-fg);
+}
+.badge.fully_supported::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11' fill='%23fff' stroke='%231F6B3A' stroke-width='2'/%3E%3Cpath d='M8 13.5l3.5 3.5L18.5 9.5' fill='none' stroke='%231F6B3A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.badge.fully_supported::after { content: "The rules answer the whole question."; }
+
+.badge.partly_supported {
+  background: var(--hl-soft);
+  color: var(--ink);
+}
+.badge.partly_supported::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11' fill='%23fff' stroke='%231F2A44' stroke-width='2'/%3E%3Cpath d='M13 2a11 11 0 0 0 0 22z' fill='%231F2A44'/%3E%3C/svg%3E");
+}
+.badge.partly_supported::after { content: "The rules answer some of your question. The part they don\2019 t cover is listed below, and is not answered."; }
+
+.badge.not_covered {
+  background: var(--nc-bg);
+  color: var(--nc-fg);
+  border-style: dashed;
+}
+.badge.not_covered::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11' fill='%23fff' stroke='%238A4600' stroke-width='2' stroke-dasharray='4 3'/%3E%3Cpath d='M7.5 18.5l11-11' stroke='%238A4600' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.badge.not_covered::after { content: "No answer given. We never guess when the rules don\2019 t cover a question."; }
+
+.badge.blocked {
+  background: #FFFFFF;
+  color: var(--ink);
+  border-width: 2.5px;
+}
+.badge.blocked::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M8.4 2h9.2L24 8.4v9.2L17.6 24H8.4L2 17.6V8.4z' fill='%23fff' stroke='%231F2A44' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 13h10' stroke='%231F2A44' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.badge.blocked::after { content: "This question was stopped before reaching the rules, so no answer is given."; }
+
+/* Needs human review */
+.flag {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--hl);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.answer {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.missing {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--nc-bg);
+  border: 2px dashed var(--nc-fg);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+/* Evidence card */
+.source {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.source + .source { margin-top: 0; }
+
+.source-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+}
+
+.id {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+  font-size: 17px;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.tag.rule { background: var(--rule-bg); color: var(--rule-fg); }
+.tag.guidance { background: var(--guide-bg); color: var(--guide-fg); }
+
+.date {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.source p { margin: 0; }
+
+.source a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+details { margin: 0; }
+
+summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  rotate: -45deg;
+  transition: rotate .15s ease;
+}
+details[open] > summary::before { rotate: 45deg; }
+
+blockquote {
+  margin: 12px 0 0;
+  padding: 16px 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.7;
+  background: var(--paper);
+  border: 1.5px solid var(--grid);
+  border-left: 4px solid var(--hl);
+  border-radius: 10px;
+}
+
+.foot {
+  margin: 4px 0 0;
+  padding-top: 14px;
+  border-top: 2px dashed #C9C0AA;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Page footer ---------- */
+.page-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+  padding-top: 8px;
+  padding-bottom: 32px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.page-foot strong { color: var(--ink); }
+
+/* ---------- Motion (calm; off for reduced motion) ---------- */
+@keyframes rise {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .top, main > *, .page-foot { animation: rise .28s ease-out both; }
+  main > *:nth-child(2) { animation-delay: .04s; }
+  main > *:nth-child(3) { animation-delay: .08s; }
+  .page-foot { animation-delay: .1s; }
+  #result:not(.hidden) { animation: rise .28s ease-out both; }
+
+  #ask-btn, .chip, summary, .mascot {
+    transition: transform .2s var(--spring), box-shadow .2s ease, background-color .15s ease;
+  }
+  #ask-btn:not(:disabled):hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+    background: var(--primary-dark);
+  }
+  #ask-btn:not(:disabled):active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  .chip:hover, summary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--ink);
+    background: var(--hl);
+  }
+  .chip:active, summary:active { transform: translate(1px, 1px); box-shadow: none; }
+  .mascot:hover { transform: rotate(-4deg) translateY(-3px); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .top, main, .page-foot { padding-left: 16px; padding-right: 16px; }
+  .top { padding-top: 14px; padding-bottom: 14px; }
+  .logo { font-size: 19px; }
+  .pill { font-size: 12px; padding: 6px 10px; }
+  main { gap: 20px; padding-top: 4px; }
+  .intro { align-items: flex-start; gap: 12px; }
+  .mascot { width: 84px; margin-top: 4px; }
+  .lede { font-size: 16px; }
+  .card, #result { padding: 16px; box-shadow: 4px 4px 0 var(--ink); }
+  .form-row { flex-direction: column-reverse; align-items: stretch; }
+  #ask-btn { justify-content: center; width: 100%; }
+  .answer { font-size: 17px; }
+  .source { padding: 14px; }
+  .id { font-size: 16px; }
+}
+</style>
 </head>
-
 <body>
-    <main>
-        <header>
-            <div class="logo">📓 FCA Notebook</div>
-            <div class="pill">Handbook as at 25 Sep 2026</div>
-        </header>
 
-        <h1>Ask the <mark>rules</mark></h1>
-        <p>Plain-English answers about Consumer Duty (PRIN 2A.5), with the exact rule underneath.</p>
+<header class="top">
+  <a class="logo" href="./">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="25" height="28" rx="4" fill="#FFE27A" stroke="#1F2A44" stroke-width="2"/><path d="M2 9h6M2 16h6M2 23h6" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/><path d="M13 12h11M13 18h8" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/></svg>
+    FCA Notebook
+  </a>
+  <span class="pill">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="#1F2A44" stroke-width="1.5"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="#1F2A44" stroke-width="1.5"/></svg>
+    Handbook as at 25 Sep 2026
+  </span>
+</header>
 
-        <form class="card" id="ask-form">
-            <label for="q"><strong>Your question</strong></label>
-            <textarea id="q" placeholder="e.g. Must communications be clear and fair?"></textarea>
-            <div class="row">
-                <button class="primary" type="submit" id="ask-btn">Ask</button>
-            </div>
-            <div class="row" aria-label="Example questions">
-                <button type="button" class="chip">Must communications be clear and fair?</button>
-                <button type="button" class="chip">Does this apply to phone calls with customers?</button>
-                <button type="button" class="chip">What is the best pizza topping?</button>
-            </div>
-        </form>
+<main>
+  <section class="intro" aria-labelledby="title">
+    <div class="intro-text">
+      <span class="scope">Covers PRIN 2A.5 · Consumer understanding</span>
+      <h1 id="title">Ask about the Consumer Duty. <mark>See the exact rule.</mark></h1>
+      <p class="lede">Plain-English answers, with the rule each one is based on, its wording and a link to the FCA Handbook, so you can check it yourself.</p>
+    </div>
 
-        <p id="status" role="status" aria-live="polite"></p>
-        <section id="result" class="card hidden" aria-live="polite"></section>
-    </main>
+    <!-- The Highlighter (hidden automatically once #result is shown) -->
+    <svg class="mascot" viewBox="0 0 160 190" role="img" aria-label="The Highlighter, a smiling yellow highlighter pen, waving hello">
+      <path d="M118 30l6-6M126 44h9M112 18l2-8" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
+      <g transform="rotate(-6 70 120)">
+        <path d="M95 104c10-6 14-22 12-38" fill="none" stroke="#1F2A44" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="107" cy="62" r="6" fill="#FFE27A" stroke="#1F2A44" stroke-width="2.5"/>
+        <path d="M45 106c-14 4-16 16-6 24" fill="none" stroke="#1F2A44" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="47" y="52" width="46" height="34" rx="12" fill="#FFFFFF" stroke="#1F2A44" stroke-width="3"/>
+        <path d="M63 52v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#1F2A44" stroke-width="3"/>
+        <rect x="44" y="84" width="52" height="78" rx="14" fill="#FFE27A" stroke="#1F2A44" stroke-width="3"/>
+        <path d="M44 96h52" stroke="#1F2A44" stroke-width="3"/>
+        <circle cx="61" cy="115" r="3.6" fill="#1F2A44"/>
+        <circle cx="80" cy="115" r="3.6" fill="#1F2A44"/>
+        <circle cx="62.2" cy="113.8" r="1.1" fill="#FFFFFF"/>
+        <circle cx="81.2" cy="113.8" r="1.1" fill="#FFFFFF"/>
+        <path d="M61 126q9.5 9 19 0" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="53" cy="124" r="4.5" fill="#F7C08A"/>
+        <circle cx="88" cy="124" r="4.5" fill="#F7C08A"/>
+        <path d="M56 162h28l-6 18h-16z" fill="#E9C24A" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+    </svg>
+  </section>
+
+  <form id="ask-form" class="card">
+    <label for="q">Your question</label>
+    <textarea id="q" name="q" rows="3" placeholder="e.g. Must communications be clear and fair?"></textarea>
+    <div class="form-row">
+      <p class="hint">Answers come only from PRIN 2A.5. If the rules don’t cover it, we’ll say so.</p>
+      <button type="submit" id="ask-btn">
+        Ask
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="examples">
+      <p class="examples-label" id="examples-label">Or try an example</p>
+      <div class="chips" role="group" aria-labelledby="examples-label">
+        <button type="button" class="chip">Must communications be clear and fair?</button>
+        <button type="button" class="chip">Does this apply to phone calls with customers?</button>
+        <button type="button" class="chip">What is the best pizza topping?</button>
+      </div>
+    </div>
+  </form>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section id="result" class="hidden" aria-live="polite"></section>
+</main>
+
+<footer class="page-foot">
+  <span><strong>This is not legal advice.</strong> Check the source rule and your own compliance team before acting.</span>
+  <span>Source: FCA Handbook, PRIN 2A.5 (as at 25 Sep 2026)</span>
+</footer>
 
     <script>
         const form = document.getElementById("ask-form");
@@ -388,6 +744,6 @@
             result.classList.remove("hidden");
         }
     </script>
-</body>
 
+</body>
 </html>
