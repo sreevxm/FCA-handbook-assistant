@@ -3,775 +3,299 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FCA Notebook · Ask</title>
+<title>FCA Notebook · Welcome</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* ---------- Palette A · Graph paper ---------- */
-:root {
-  --paper: #FBF7EE;
-  --grid: #EDE6D4;
-  --ink: #1F2A44;
-  --muted: #5B6477;
-  --primary: #2F4BCC;
-  --primary-dark: #2440B8;
-  --hl: #FFE27A;
-  --hl-soft: #FFF6CC;
-  --rule-bg: #DCE6FF;
-  --rule-fg: #1E3A8A;
-  --guide-bg: #E3F4E8;
-  --guide-fg: #1F6B3A;
-  --nc-bg: #FFF1E0;
-  --nc-fg: #8A4600;
-  --line: #D9CFB6;
-  --spring: cubic-bezier(.34, 1.56, .64, 1);
-}
-
+/* Matches the canvas boards "0 · Index / Welcome" and "Mobile 0 · Index". */
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
   font-family: Inter, system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--ink);
-  background-color: var(--paper);
+  color: #1F2A44;
+  background-color: #FBF7EE;
   background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(#E6DEC9 1.5px, transparent 1.5px),
+    linear-gradient(90deg, #E6DEC9 1.5px, transparent 1.5px);
+  background-size: 48px 48px;
 }
 
-a { color: var(--primary); }
-a:hover { color: var(--ink); }
-
-textarea:focus,
-button:focus-visible,
-a:focus-visible,
-summary:focus-visible {
-  outline: 3px solid var(--primary);
-  outline-offset: 2px;
-}
-
-.hidden { display: none !important; }
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-/* ---------- Page frame ---------- */
-.top,
-main,
-.page-foot {
-  max-width: 880px;
-  margin: 0 auto;
-  padding-left: 32px;
-  padding-right: 32px;
-}
+a:focus-visible { outline: 3px solid #2F4BCC; outline-offset: 6px; }
 
 .top {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 32px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
   justify-content: space-between;
-  padding-top: 20px;
-  padding-bottom: 20px;
 }
 
-.logo {
+.brand {
   display: flex;
   align-items: center;
   gap: 10px;
   font-family: "Bricolage Grotesque", sans-serif;
   font-weight: 700;
-  font-size: 22px;
-  color: var(--ink);
-  text-decoration: none;
+  font-size: 20px;
 }
 
 .pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font-size: 14px;
   font-weight: 500;
   background: #FFFFFF;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  padding: 8px 14px;
-}
-
-.top-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-}
-
-.nav-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  text-decoration: none;
-  background: var(--hl);
-  border: 1.5px solid var(--ink);
+  border: 2px solid #1F2A44;
   border-radius: 999px;
   padding: 8px 16px;
 }
-.nav-link:hover { color: var(--ink); }
+.pill .short { display: none; }
 
 main {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding-top: 16px;
-  padding-bottom: 40px;
-}
-
-/* ---------- Ask state ---------- */
-.intro {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.intro-text {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-}
-
-.scope {
-  align-self: flex-start;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 13px;
-  background: var(--rule-bg);
-  color: var(--rule-fg);
-  border-radius: 6px;
-  padding: 4px 10px;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 24px 24px 48px;
 }
 
 h1 {
   margin: 0;
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-weight: 700;
-  font-size: clamp(34px, 6vw, 52px);
-  line-height: 1.05;
-}
-
-h1 mark {
-  background: var(--hl);
-  color: inherit;
-  padding: 0 6px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-.lede {
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-/* The Highlighter: only on the empty / ask state */
-.mascot {
-  flex: none;
-  width: 132px;
-  height: auto;
-  overflow: visible;
-}
-body:has(#result:not(.hidden)) .mascot { display: none; }
-
-.card {
-  background: #FFFFFF;
-  border: 2px solid var(--ink);
-  border-radius: 16px;
-  box-shadow: 6px 6px 0 var(--ink);
-  padding: 20px;
-}
-
-#ask-form {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-#ask-form label {
-  font-weight: 600;
-  font-size: 15px;
-}
-
-textarea {
-  width: 100%;
-  min-height: 104px;
-  font: inherit;
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--ink);
-  background: var(--paper);
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  padding: 12px 14px;
-  resize: vertical;
-}
-textarea::placeholder { color: var(--muted); }
-
-.form-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
   align-items: center;
-  justify-content: space-between;
+  font-weight: 800;
 }
 
-.hint {
-  margin: 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-button {
-  font: inherit;
-  font-weight: 600;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-#ask-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 22px;
-  font-size: 16px;
-  color: #FFFFFF;
-  background: var(--primary);
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-#ask-btn:disabled {
-  opacity: .65;
-  cursor: wait;
-}
-
-.examples {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.examples-label {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.chip {
-  min-height: 44px;
-  padding: 8px 14px;
-  font-size: 14px;
-  font-weight: 500;
-  text-align: left;
-  background: #FFFFFF;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-}
-
-#status {
-  margin: 0;
-  min-height: 1.5em;
-  font-size: 15px;
-  color: var(--muted);
-}
-#status:empty { min-height: 0; margin-top: -24px; }
-
-/* ---------- Answer state (filled by your script) ---------- */
-#result {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  background: #FFFFFF;
-  border: 2px solid var(--ink);
-  border-radius: 16px;
-  box-shadow: 6px 6px 0 var(--ink);
-  padding: 22px;
-}
-
-#result > h2,
-#result h2 {
-  margin: 8px 0 0;
+.s1 {
+  position: relative;
+  z-index: 1;
+  display: block;
   font-family: "Bricolage Grotesque", sans-serif;
-  font-size: 22px;
-  font-weight: 700;
+  font-size: clamp(72px, 11vw, 140px);
+  line-height: .95;
+  letter-spacing: -.02em;
+  background: #FFE27A;
+  color: #1F2A44;
+  border: 4px solid #1F2A44;
+  border-radius: 28px 40px 24px 36px;
+  padding: 6px 40px 14px;
+  box-shadow: 8px 8px 0 #1F2A44;
+  transform: rotate(-4deg);
 }
 
-/* Evidence level: icon + label + one-line explanation, never colour alone */
-.badge {
-  display: grid;
-  grid-template-columns: 26px minmax(0, 1fr);
-  column-gap: 12px;
-  align-items: start;
-  border: 2px solid currentColor;
-  border-radius: 12px;
-  padding: 12px 14px;
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.badge::before {
-  content: "";
-  grid-row: 1 / span 2;
-  width: 26px;
-  height: 26px;
-  background-repeat: no-repeat;
-  background-size: 26px 26px;
-}
-
-.badge::after {
-  grid-column: 2;
-  margin-top: 4px;
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--ink);
-}
-
-.badge.fully_supported {
-  background: var(--guide-bg);
-  color: var(--guide-fg);
-}
-.badge.fully_supported::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11' fill='%23fff' stroke='%231F6B3A' stroke-width='2'/%3E%3Cpath d='M8 13.5l3.5 3.5L18.5 9.5' fill='none' stroke='%231F6B3A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-.badge.fully_supported::after { content: "The rules answer the whole question."; }
-
-.badge.partly_supported {
-  background: var(--hl-soft);
-  color: var(--ink);
-}
-.badge.partly_supported::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11' fill='%23fff' stroke='%231F2A44' stroke-width='2'/%3E%3Cpath d='M13 2a11 11 0 0 0 0 22z' fill='%231F2A44'/%3E%3C/svg%3E");
-}
-.badge.partly_supported::after { content: "The rules answer some of your question. The part they don\2019 t cover is listed below, and is not answered."; }
-
-.badge.not_covered {
-  background: var(--nc-bg);
-  color: var(--nc-fg);
-  border-style: dashed;
-}
-.badge.not_covered::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11' fill='%23fff' stroke='%238A4600' stroke-width='2' stroke-dasharray='4 3'/%3E%3Cpath d='M7.5 18.5l11-11' stroke='%238A4600' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
-}
-.badge.not_covered::after { content: "No answer given. We never guess when the rules don\2019 t cover a question."; }
-
-.badge.blocked {
-  background: #FFFFFF;
-  color: var(--ink);
-  border-width: 2.5px;
-}
-.badge.blocked::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M8.4 2h9.2L24 8.4v9.2L17.6 24H8.4L2 17.6V8.4z' fill='%23fff' stroke='%231F2A44' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 13h10' stroke='%231F2A44' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
-}
-.badge.blocked::after { content: "This question was stopped before reaching the rules, so no answer is given."; }
-
-/* Needs human review */
-.flag {
+.s2 {
+  position: relative;
+  z-index: 2;
   display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin: 0;
-  padding: 12px 14px;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--ink);
-  background: var(--hl);
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-.answer {
-  margin: 0;
-  font-size: 19px;
-  line-height: 1.65;
-}
-
-.missing {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--ink);
-  background: var(--nc-bg);
-  border: 2px dashed var(--nc-fg);
-  border-radius: 12px;
-  padding: 12px 14px;
-}
-
-/* Evidence card */
-.source {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: #FFFFFF;
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  padding: 16px 18px;
-}
-
-.source + .source { margin-top: 0; }
-
-.source-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 10px;
   align-items: center;
+  gap: 18px;
+  margin-top: -18px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(52px, 8vw, 104px);
+  line-height: 1;
+  background: #1F2A44;
+  color: #FBF7EE;
+  border: 4px solid #1F2A44;
+  border-radius: 20px;
+  padding: 10px 36px 16px 24px;
+  box-shadow: 8px 8px 0 #2F4BCC;
+  transform: rotate(2.5deg);
 }
 
-.id {
+.holes { display: flex; flex-direction: column; gap: 10px; }
+.holes span { width: 14px; height: 14px; border-radius: 50%; background: #FBF7EE; }
+
+.sticker {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #1F2A44;
+  box-shadow: 4px 4px 0 #1F2A44;
+}
+
+.b1 {
+  left: -64px;
+  top: -18px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #DCE6FF;
+  color: #1E3A8A;
   font-family: "IBM Plex Mono", monospace;
-  font-weight: 500;
-  font-size: 17px;
+  font-size: 34px;
+}
+
+.b2 {
+  right: -56px;
+  bottom: -22px;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: #E3F4E8;
+  color: #1F6B3A;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 30px;
+}
+
+.b3 {
+  right: -40px;
+  top: -30px;
+  z-index: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: #2F4BCC;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  rotate: 10deg;
 }
 
 .tag {
-  font-size: 12px;
-  font-weight: 600;
-  border-radius: 999px;
-  padding: 3px 10px;
+  margin: 0;
+  max-width: 520px;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1.55;
 }
-.tag.rule { background: var(--rule-bg); color: var(--rule-fg); }
-.tag.guidance { background: var(--guide-bg); color: var(--guide-fg); }
+.tag span { background: #FFE27A; padding: 0 4px; }
 
-.date {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.source p { margin: 0; }
-
-.source a {
-  display: inline-flex;
+.go {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
+  gap: 14px;
+  text-decoration: none;
+  color: #1F2A44;
 }
 
-details { margin: 0; }
+.go-ring {
+  position: relative;
+  width: 116px;
+  height: 116px;
+}
 
-summary {
-  display: inline-flex;
+.halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid #2F4BCC;
+  opacity: 0;
+}
+
+.disc {
+  position: absolute;
+  inset: 0;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  background: #FFFFFF;
-  border: 1.5px solid var(--ink);
-  border-radius: 10px;
-  cursor: pointer;
-  list-style: none;
+  justify-content: center;
+  border-radius: 50%;
+  background: #2F4BCC;
+  border: 4px solid #1F2A44;
+  box-shadow: 6px 6px 0 #1F2A44;
 }
-summary::-webkit-details-marker { display: none; }
-summary::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-  rotate: -45deg;
-  transition: rotate .15s ease;
-}
-details[open] > summary::before { rotate: 45deg; }
 
-blockquote {
-  margin: 12px 0 0;
-  padding: 16px 18px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 16px;
-  line-height: 1.7;
-  background: var(--paper);
-  border: 1.5px solid var(--grid);
-  border-left: 4px solid var(--hl);
-  border-radius: 10px;
+.go-label {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
 }
 
 .foot {
-  margin: 4px 0 0;
-  padding-top: 14px;
-  border-top: 2px dashed #C9C0AA;
+  text-align: center;
+  padding: 0 24px 28px;
   font-size: 13px;
-  color: var(--muted);
+  color: #5B6477;
 }
+.foot strong { color: #1F2A44; }
 
-/* ---------- Page footer ---------- */
-.page-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  justify-content: space-between;
-  padding-top: 8px;
-  padding-bottom: 32px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.page-foot strong { color: var(--ink); }
+/* Motion from the board: stickers pop in once, the arrow pulses once. Nothing loops. */
+@keyframes st-pop { 0% { opacity: 0; scale: .3; } 60% { opacity: 1; scale: 1.15; } 80% { scale: .95; } 100% { opacity: 1; scale: 1; } }
+@keyframes st-wig { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 60% { transform: rotate(9deg); } 85% { transform: rotate(-4deg); } }
+@keyframes go-pulse { 0%, 100% { scale: 1; } 45% { scale: 1.1; } }
+@keyframes go-ring { 0% { opacity: .7; scale: 1; } 100% { opacity: 0; scale: 1.45; } }
+@keyframes fn-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
 
-/* ---------- Motion (calm; off for reduced motion) ---------- */
-@keyframes rise {
-  from { opacity: 0; translate: 0 12px; }
-  to { opacity: 1; translate: 0 0; }
-}
+.go:hover .disc { transform: translate(-3px, -3px) rotate(-6deg); box-shadow: 9px 9px 0 #1F2A44; }
+.go:active .disc { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #1F2A44; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .top, main > *, .page-foot { animation: rise .28s ease-out both; }
-  main > *:nth-child(2) { animation-delay: .04s; }
-  main > *:nth-child(3) { animation-delay: .08s; }
-  .page-foot { animation-delay: .1s; }
-  #result:not(.hidden) { animation: rise .28s ease-out both; }
-
-  .nav-link { transition: transform .2s var(--spring), box-shadow .2s ease; }
-  .nav-link:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
-  #ask-btn, .chip, summary, .mascot {
-    transition: transform .2s var(--spring), box-shadow .2s ease, background-color .15s ease;
-  }
-  #ask-btn:not(:disabled):hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 var(--ink);
-    background: var(--primary-dark);
-  }
-  #ask-btn:not(:disabled):active {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 var(--ink);
-  }
-  .chip:hover, summary:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 3px 3px 0 var(--ink);
-    background: var(--hl);
-  }
-  .chip:active, summary:active { transform: translate(1px, 1px); box-shadow: none; }
-  .mascot:hover { transform: rotate(-4deg) translateY(-3px); }
+  .top, .s1, .s2, .tag, .go, .foot { animation: fn-in .28s ease-out both; }
+  .s1 { animation-delay: .03s; }
+  .s2 { animation-delay: .05s; }
+  .tag { animation-delay: .08s; }
+  .go, .foot { animation-delay: .1s; }
+  .b1 { animation: st-pop .45s ease-out .2s both; }
+  .b2 { animation: st-pop .45s ease-out .35s both; }
+  .b3 { animation: st-pop .45s ease-out .5s both; }
+  .b1:hover { animation: st-pop .45s ease-out .2s both, st-wig .4s ease-in-out; }
+  .b2:hover { animation: st-pop .45s ease-out .35s both, st-wig .4s ease-in-out; }
+  .b3:hover { animation: st-pop .45s ease-out .5s both, st-wig .4s ease-in-out; }
+  .disc { animation: go-pulse .6s ease-in-out .75s 1; transition: transform .2s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease; }
+  .halo { animation: go-ring .8s ease-out .75s 1; }
 }
 
-/* ---------- Mobile ---------- */
+/* Mobile 0 · Index */
 @media (max-width: 640px) {
-  .top, main, .page-foot { padding-left: 16px; padding-right: 16px; }
-  .top { padding-top: 14px; padding-bottom: 14px; }
-  .logo { font-size: 19px; }
-  .pill { font-size: 12px; padding: 6px 10px; }
-  .nav-link { font-size: 13px; padding: 6px 12px; min-height: 36px; }
-  main { gap: 20px; padding-top: 4px; }
-  .intro { align-items: flex-start; gap: 12px; }
-  .mascot { width: 84px; margin-top: 4px; }
-  .lede { font-size: 16px; }
-  .card, #result { padding: 16px; box-shadow: 4px 4px 0 var(--ink); }
-  .form-row { flex-direction: column-reverse; align-items: stretch; }
-  #ask-btn { justify-content: center; width: 100%; }
-  .answer { font-size: 17px; }
-  .source { padding: 14px; }
-  .id { font-size: 16px; }
+  .top { padding: 16px; }
+  .pill .long { display: none; }
+  .pill .short { display: inline; }
+  main { gap: 40px; padding: 40px 20px; }
+  .s1 { padding: 4px 28px 10px; }
+  .s2 { padding: 8px 22px 12px 16px; }
+  .b1 { left: -18px; top: -40px; }
+  .b2 { right: -4px; bottom: -66px; }
+  .b3 { right: -6px; top: -46px; }
 }
 </style>
 </head>
 <body>
 
 <header class="top">
-  <a class="logo" href="./">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="25" height="28" rx="4" fill="#FFE27A" stroke="#1F2A44" stroke-width="2"/><path d="M2 9h6M2 16h6M2 23h6" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/><path d="M13 12h11M13 18h8" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/></svg>
+  <span class="brand">
+    <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="25" height="28" rx="4" fill="#FFE27A" stroke="#1F2A44" stroke-width="2"/><path d="M2 9h6M2 16h6M2 23h6" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/><path d="M13 12h11M13 18h8" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/></svg>
     FCA Notebook
-  </a>
-  <div class="top-nav">
-  <span class="pill">
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="#1F2A44" stroke-width="1.5"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="#1F2A44" stroke-width="1.5"/></svg>
-    Handbook as at 25 Sep 2026
   </span>
-    <a class="nav-link" href="/report-card.html">Report card</a>
-  </div>
+  <span class="pill"><span class="long">Handbook as at 25 Sep 2026</span><span class="short">As at 25 Sep 2026</span></span>
 </header>
 
 <main>
-  <section class="intro" aria-labelledby="title">
-    <div class="intro-text">
-      <span class="scope">Covers PRIN 2A.5 · Consumer understanding</span>
-      <h1 id="title">Ask about the Consumer Duty. <mark>See the exact rule.</mark></h1>
-      <p class="lede">Plain-English answers, with the rule each one is based on, its wording and a link to the FCA Handbook, so you can check it yourself.</p>
-    </div>
+  <h1>
+    <span class="s1">FCA</span>
+    <span class="s2"><span class="holes" aria-hidden="true"><span></span><span></span><span></span></span>Notebook</span>
+    <span class="sticker b1" aria-hidden="true">R</span>
+    <span class="sticker b2" aria-hidden="true">G</span>
+    <span class="sticker b3" aria-hidden="true">§</span>
+  </h1>
 
-    <!-- The Highlighter (hidden automatically once #result is shown) -->
-    <svg class="mascot" viewBox="0 0 160 190" role="img" aria-label="The Highlighter, a smiling yellow highlighter pen, waving hello">
-      <path d="M118 30l6-6M126 44h9M112 18l2-8" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
-      <g transform="rotate(-6 70 120)">
-        <path d="M95 104c10-6 14-22 12-38" fill="none" stroke="#1F2A44" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="107" cy="62" r="6" fill="#FFE27A" stroke="#1F2A44" stroke-width="2.5"/>
-        <path d="M45 106c-14 4-16 16-6 24" fill="none" stroke="#1F2A44" stroke-width="3.5" stroke-linecap="round"/>
-        <rect x="47" y="52" width="46" height="34" rx="12" fill="#FFFFFF" stroke="#1F2A44" stroke-width="3"/>
-        <path d="M63 52v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#1F2A44" stroke-width="3"/>
-        <rect x="44" y="84" width="52" height="78" rx="14" fill="#FFE27A" stroke="#1F2A44" stroke-width="3"/>
-        <path d="M44 96h52" stroke="#1F2A44" stroke-width="3"/>
-        <circle cx="61" cy="115" r="3.6" fill="#1F2A44"/>
-        <circle cx="80" cy="115" r="3.6" fill="#1F2A44"/>
-        <circle cx="62.2" cy="113.8" r="1.1" fill="#FFFFFF"/>
-        <circle cx="81.2" cy="113.8" r="1.1" fill="#FFFFFF"/>
-        <path d="M61 126q9.5 9 19 0" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="53" cy="124" r="4.5" fill="#F7C08A"/>
-        <circle cx="88" cy="124" r="4.5" fill="#F7C08A"/>
-        <path d="M56 162h28l-6 18h-16z" fill="#E9C24A" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/>
-      </g>
-    </svg>
-  </section>
+  <p class="tag">Consumer Duty rules in plain English, <span>with the proof underneath.</span></p>
 
-  <form id="ask-form" class="card">
-    <label for="q">Your question</label>
-    <textarea id="q" name="q" rows="3" placeholder="e.g. Must communications be clear and fair?"></textarea>
-    <div class="form-row">
-      <p class="hint">Answers come only from PRIN 2A.5. If the rules don’t cover it, we’ll say so.</p>
-      <button type="submit" id="ask-btn">
-        Ask
-        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
-    <div class="examples">
-      <p class="examples-label" id="examples-label">Or try an example</p>
-      <div class="chips" role="group" aria-labelledby="examples-label">
-        <button type="button" class="chip">Must communications be clear and fair?</button>
-        <button type="button" class="chip">Does this apply to phone calls with customers?</button>
-        <button type="button" class="chip">What is the best pizza topping?</button>
-      </div>
-    </div>
-  </form>
-
-  <p id="status" role="status" aria-live="polite"></p>
-
-  <section id="result" class="hidden" aria-live="polite"></section>
+  <a class="go" href="/ask.html">
+    <span class="go-ring">
+      <span class="halo" aria-hidden="true"></span>
+      <span class="disc">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h26M24 11l11 11-11 11" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </span>
+    <span class="go-label">Open the notebook</span>
+  </a>
 </main>
 
-<footer class="page-foot">
-  <span><strong>This is not legal advice.</strong> Check the source rule and your own compliance team before acting.</span>
-  <span>Source: FCA Handbook, PRIN 2A.5 (as at 25 Sep 2026)</span>
-</footer>
-
-    <script>
-        const form = document.getElementById("ask-form");
-        const input = document.getElementById("q");
-        const btn = document.getElementById("ask-btn");
-        const statusEl = document.getElementById("status");
-        const result = document.getElementById("result");
-
-        const LABELS = {
-            fully_supported: "Fully supported",
-            partly_supported: "Partly supported",
-            not_covered: "Not covered",
-            blocked: "Blocked",
-        };
-
-        // Small helper: make an element with safe text
-        function el(tag, className, text) {
-            const e = document.createElement(tag);
-            if (className) e.className = className;
-            if (text !== undefined) e.textContent = text;
-            return e;
-        }
-
-        // Example chips fill the box and ask
-        document.querySelectorAll(".chip").forEach(chip =>
-            chip.addEventListener("click", () => {
-                input.value = chip.textContent;
-                form.requestSubmit();
-            })
-        );
-
-        form.addEventListener("submit", async (event) => {
-            event.preventDefault();
-            const question = input.value.trim();
-            if (!question) return;
-            btn.disabled = true;
-            statusEl.textContent = "Reading the rules…";
-            result.classList.add("hidden");
-            try {
-                const res = await fetch("/ask", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ question }),
-                });
-                if (!res.ok) throw new Error("Server error " + res.status);
-                render(await res.json());
-                statusEl.textContent = "";
-            } catch (err) {
-                statusEl.textContent = "Something went wrong. Please try again.";
-            } finally {
-                btn.disabled = false;
-            }
-        });
-
-        function render(d) {
-            result.replaceChildren();
-            result.append(el("span", "badge " + d.evidence_level, LABELS[d.evidence_level] || d.evidence_level));
-
-            if (d.needs_review) {
-                result.append(el("div", "flag", "🚩 Needs human review: " + d.review_reasons.join("; ")));
-            }
-            if (d.answer) result.append(el("p", "answer", d.answer));
-            if (d.missing) {
-                const prefix = d.answer ? "Not covered by the rules: " : "";
-                result.append(el("p", "missing", prefix + d.missing));
-            }
-
-            if (d.sources.length) {
-                result.append(el("h2", null, "Evidence"));
-                d.sources.forEach(s => {
-                    const box = el("article", "source");
-                    const head = el("div", "source-head");
-                    head.append(
-                        el("span", "id", s.id),
-                        el("span", "tag " + s.type, s.type === "rule" ? "R · Rule" : "G · Guidance"),
-                        el("span", "date", "Last changed " + s.provision_date)
-                    );
-                    const details = el("details");
-                    details.append(el("summary", null, "Show exact wording"), el("blockquote", null, s.text));
-                    const link = el("a", null, "View on the FCA Handbook ↗");
-                    link.href = s.source_url;
-                    link.target = "_blank";
-                    link.rel = "noopener";
-                    const linkRow = el("p");
-                    linkRow.append(link);
-                    box.append(head, details, linkRow);
-                    result.append(box);
-                });
-            }
-
-            result.append(el("p", "foot", "Handbook as at " + d.snapshot + " · " + d.disclaimer));
-            result.classList.remove("hidden");
-        }
-    </script>
+<footer class="foot">Covers PRIN 2A.5 · <strong>This is not legal advice.</strong></footer>
 
 </body>
 </html>
