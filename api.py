@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from graph import app as graph_app
 from answer import SNAPSHOT, DISCLAIMER
+from fastapi.staticfiles import StaticFiles
 
 api = FastAPI(title="FCA Notebook API")
 
@@ -45,3 +46,6 @@ def ask(q: Question):
 def report_card():
     with open("evals/report_card.json", encoding="utf-8") as f:
         return json.load(f)
+
+
+api.mount("/", StaticFiles(directory="web", html=True), name="web")
