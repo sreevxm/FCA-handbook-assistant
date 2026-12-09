@@ -87,3 +87,9 @@ Source: [FCA Handbook, PRIN 2A](https://handbook.fca.org.uk/handbook/prin2a?date
 ## Disclaimer
 
 This is a portfolio project. It is **not legal advice**. Always check the FCA Handbook and your own compliance team.
+
+# FCA Notebook: Consumer Duty assistant
+
+**[Read the UX case study →](https://sreevxm.github.io/FCA-handbook-assistant/case-study/)**
+
+Ask a question about the FCA's Consumer Duty rules...
