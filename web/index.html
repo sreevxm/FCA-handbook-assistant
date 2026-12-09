@@ -109,6 +109,28 @@ main,
   padding: 8px 14px;
 }
 
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--hl);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+.nav-link:hover { color: var(--ink); }
+
 main {
   display: flex;
   flex-direction: column;
@@ -537,6 +559,8 @@ blockquote {
   .page-foot { animation-delay: .1s; }
   #result:not(.hidden) { animation: rise .28s ease-out both; }
 
+  .nav-link { transition: transform .2s var(--spring), box-shadow .2s ease; }
+  .nav-link:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
   #ask-btn, .chip, summary, .mascot {
     transition: transform .2s var(--spring), box-shadow .2s ease, background-color .15s ease;
   }
@@ -564,6 +588,7 @@ blockquote {
   .top { padding-top: 14px; padding-bottom: 14px; }
   .logo { font-size: 19px; }
   .pill { font-size: 12px; padding: 6px 10px; }
+  .nav-link { font-size: 13px; padding: 6px 12px; min-height: 36px; }
   main { gap: 20px; padding-top: 4px; }
   .intro { align-items: flex-start; gap: 12px; }
   .mascot { width: 84px; margin-top: 4px; }
@@ -584,10 +609,13 @@ blockquote {
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="25" height="28" rx="4" fill="#FFE27A" stroke="#1F2A44" stroke-width="2"/><path d="M2 9h6M2 16h6M2 23h6" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/><path d="M13 12h11M13 18h8" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/></svg>
     FCA Notebook
   </a>
+  <div class="top-nav">
   <span class="pill">
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="#1F2A44" stroke-width="1.5"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="#1F2A44" stroke-width="1.5"/></svg>
     Handbook as at 25 Sep 2026
   </span>
+    <a class="nav-link" href="/report-card.html">Report card</a>
+  </div>
 </header>
 
 <main>
