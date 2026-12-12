@@ -6,6 +6,10 @@ from bm25_search import bm25_search
 
 def hybrid_search(model, embeddings, provisions, query,
                   top_n=3, word_weight=0.5, min_meaning=0.3):
+    """Find rules using both word search and meaning search.
+    Keep a rule if its meaning score is 0.3 or more, or all the words match.
+    Then rank by mixing the two scores half and half."""
+
     everything = len(provisions)
 
     word_results = word_search(
