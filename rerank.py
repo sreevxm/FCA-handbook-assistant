@@ -13,6 +13,9 @@ def load_reranker():
 
 def rerank_search(reranker, model, embeddings, provisions, query,
                   top_n=3, pool=8):
+    """Get 8 candidate rules from hybrid search,
+    then let a cross-encoder read each question and rule together and score them.
+    Keep the top 3 best matches."""
     candidates = hybrid_search(
         model, embeddings, provisions, query, top_n=pool)
     if not candidates:
