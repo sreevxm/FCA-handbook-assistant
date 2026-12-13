@@ -15,6 +15,9 @@ def build_bm25(provisions):
 
 
 def bm25_search(bm25, provisions, query, top_n=3, min_score=1.0):
+    """Score rules by how often the question's words appear in them.
+    Rare words count more than common ones.
+    Return the top rules, ignoring any that score below the minimum."""
     scores = bm25.get_scores(tokenize(query))
     results = [(round(s, 2), p)
                for s, p in zip(scores, provisions) if s > min_score]
