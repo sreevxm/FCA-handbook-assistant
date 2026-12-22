@@ -1487,6 +1487,24 @@
             </table>
           </div>
         </div>
+        <div class="card" style="margin-top:18px">
+          <h3>Do we even need search?</h3>
+          <p style="margin-top:8px;font-size:15px;color:var(--muted)">With only 15 rules, I tested giving Claude all of them instead of searching. Same 30 questions.</p>
+          <div class="scroll" style="margin-top:12px">
+            <table class="ba">
+              <thead>
+                <tr><th>Measure</th><th>With search (the app)</th><th>All 15 rules, no search</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Accuracy</td><td>20/22</td><td><strong>22/22</strong></td></tr>
+                <tr><td>Refusals</td><td>8/8</td><td>8/8</td></tr>
+                <tr><td>Tokens per question</td><td><strong>~970</strong></td><td>~3,180 (3.3&times;)</td></tr>
+                <tr><td>Average time</td><td>~2.0s</td><td>~1.7s</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:10px;font-size:15px;color:var(--muted)">At this size, putting every rule in the prompt is more accurate. Search uses 3.3&times; fewer tokens, and it's what scales to the full Handbook. The experiment also caught a real bug: Claude sometimes returns a thinking block first, and the code only read the first block.</p>
+        </div>
       </div>
     </section>
 
@@ -1576,11 +1594,14 @@
               <li>Design copy can look like real rules. Rule wording now comes only from the Handbook data.</li>
               <li>A small parsing bug moved accuracy from B to A. Testing the whole app, not just search, found it.</li>
               <li>Boards and live pages drift apart. Comparing them side by side kept the build true to the design.</li>
+              <li>Test your own assumptions. With 15 rules, giving Claude every rule beat my search pipeline on accuracy. Search earns its place only at scale.</li>
             </ul>
           </div>
           <div class="card">
             <h3>Next steps</h3>
             <ul class="list">
+              <li>A fresh, untouched test set (~50 questions)</li>
+              <li>Query rewriting to close wording gaps</li>
               <li>More Handbook sections</li>
               <li>A second dated snapshot</li>
               <li>Linked rules</li>
