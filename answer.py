@@ -63,7 +63,7 @@ def ask_claude(client, question, rules, tries=2):
             messages=[
                 {"role": "user", "content": build_prompt(question, rules)}],
         )
-        text = message.content[0].text
+        text = next((b.text for b in message.content if b.type == "text"), "")
         json_text = text[text.find("{"): text.rfind("}") + 1]
         try:
             checked = ClaudeAnswer.model_validate_json(json_text)

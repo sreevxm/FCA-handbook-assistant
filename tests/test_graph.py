@@ -5,16 +5,23 @@ from graph import guard_node, verify_node, review_node
 
 # ---------- A fake Claude: no internet, no cost ----------
 class FakeClaude:
-    def __init__(self, replies):
-        self.replies = replies    # the texts to send back, in order
+    def __init__(self, replies, thinking_first=False):
+        self.replies = replies              # the texts to send back, in order
+        self.thinking_first = thinking_first
         self.calls = 0
-        self.messages = self      # so client.messages.create(...) works
+        # so client.messages.create(...) works
+        self.messages = self
 
     def create(self, **kwargs):
         text = self.replies[self.calls]
         self.calls += 1
+        blocks = [SimpleNamespace(type="text", text=text)]
+        if self.thinking_first:
+            # A thinking block has no .text, like the real one
+            blocks.insert(0, SimpleNamespace(
+                type="thinking", thinking="hmm..."))
         usage = SimpleNamespace(input_tokens=10, output_tokens=5)
-        return SimpleNamespace(content=[SimpleNamespace(text=text)], usage=usage)
+        return SimpleNamespace(content=blocks, usage=usage)
 
 
 GOOD = ('{"evidence_level": "fully_supported", "answer": "Yes.", '
@@ -30,6 +37,12 @@ def test_good_reply_is_read():
     result, _ = ask_claude(fake, "question", RULES)
     assert result["evidence_level"] == "fully_supported"
     assert fake.calls == 1
+
+
+def test_thinking_block_first_is_skipped():
+    fake = FakeClaude([GOOD], thinking_first=True)
+    result, _ = ask_claude(fake, "question", RULES)
+    assert result["evidence_level"] == "fully_supported"
 
 
 def test_bad_reply_then_good_reply_retries():
