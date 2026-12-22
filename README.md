@@ -114,7 +114,6 @@ python3 compare_no_rag.py                  # experiment: all rules vs search
 - Finish a fresh, untouched test set (~50 questions) and report it once
 - Query rewriting to close wording gaps, and splitting two-part questions
 - A fact-check step that checks each answer sentence against its rule
-- Load models at app start-up (FastAPI lifespan) instead of on import
 - A hosted live demo
 
 ## Data
