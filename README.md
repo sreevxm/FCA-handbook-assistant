@@ -49,6 +49,17 @@ Built with **Python, LangGraph, sentence-transformers, FastAPI, Pydantic** and t
 
 - False refusals: 2 · Flagged for review: 20% · Avg answer: 2.0s, ~970 tokens · Declines: 0 tokens
 
+**Fresh test set** (`evals/fresh.csv`): 50 new questions, written and committed *before* running, then scored once with `python3 report_card.py fresh` and not tuned afterwards.
+
+| Area | Grade | Score |
+|---|---|---|
+| Accuracy | B | 82% (31 of 38) |
+| Refusals (out-of-scope questions) | A | 100% (12 of 12) |
+| Citations verified | A | 100% |
+
+- False refusals: 4 · Flagged for review: 28% · Avg answer: 1.9s, ~960 tokens
+- All 7 misses were retrieval problems: 4 questions were wrongly declined because search found nothing (wording gaps like "bury the important stuff in small print"), and 3 cited a nearby rule but were flagged "partly supported" for review. No made-up citations, and no answers to out-of-scope questions.
+
 **Search experiments** (10 dev questions, then 20 held-out questions run once):
 
 | Method | Dev | Held-out |
@@ -73,7 +84,7 @@ At this size, putting every rule in the prompt is more accurate. Search misses s
 This experiment also exposed a real bug: Claude sometimes returns a thinking block before the answer, and the code read only the first block. It now picks the text block by type, with a test to prove it.
 
 **Honest limits**
-- The test set is small (30 questions) and written by me. The held-out set was run once, then one bug was fixed after seeing it, so a fresh test set (`evals/fresh.csv`, in progress) is needed for the next score.
+- The test sets are small (30 + 50 questions) and written by me with AI help. The held-out set was run once, then one bug was fixed after seeing it, which is why the fresh set exists: it gives the honest number (82%).
 - Accuracy checks the cited rule, not whether every sentence of the answer is faithful to it.
 - Known gaps: wording gaps ("social media", "pressure selling" don't match the rules' wording) and two-part questions, which are caught by the review flag rather than fixed in search.
 
@@ -111,7 +122,6 @@ python3 compare_no_rag.py                  # experiment: all rules vs search
 
 ## Next steps
 
-- Finish a fresh, untouched test set (~50 questions) and report it once
 - Query rewriting to close wording gaps, and splitting two-part questions
 - A fact-check step that checks each answer sentence against its rule
 - A hosted live demo

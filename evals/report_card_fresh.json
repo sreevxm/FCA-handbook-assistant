@@ -1,0 +1,809 @@
+{
+  "date": "2026-12-22T19:19:24.896227+00:00",
+  "questions": 50,
+  "scores": {
+    "accuracy_pct": 82,
+    "accuracy_by_set": {
+      "fresh": 82
+    },
+    "refusals_pct": 100,
+    "citations_pct": 100,
+    "false_refusals": 4,
+    "review_rate_pct": 28,
+    "avg_seconds": 1.92,
+    "avg_tokens": 964
+  },
+  "grades": {
+    "accuracy": "B",
+    "refusals": "A",
+    "citations": "A"
+  },
+  "comment": "Strong on refusals, citations. Needs work on accuracy.",
+  "rows": [
+    {
+      "set": "fresh",
+      "question": "Do banks have to tell the company that made a product if its leaflet is confusing customers?",
+      "expected": "PRIN 2A.5.14R",
+      "in_scope": true,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": true,
+      "correct": false,
+      "tokens_in": 904,
+      "tokens_out": 202,
+      "seconds": 4.53
+    },
+    {
+      "set": "fresh",
+      "question": "If a provider asks my firm for information it needs to pass on to customers, do we have to give it?",
+      "expected": "PRIN 2A.5.15R",
+      "in_scope": true,
+      "evidence_level": "partly_supported",
+      "verified": [
+        "PRIN 2A.5.15R"
+      ],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 690,
+      "tokens_out": 215,
+      "seconds": 2.78
+    },
+    {
+      "set": "fresh",
+      "question": "Do these rules cover adverts, or only letters after I've bought something?",
+      "expected": "PRIN 2A.5.1R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.1R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 835,
+      "tokens_out": 173,
+      "seconds": 1.93
+    },
+    {
+      "set": "fresh",
+      "question": "Should a firm think about who a product is aimed at when writing about it?",
+      "expected": "PRIN 2A.5.4R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.4R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 795,
+      "tokens_out": 97,
+      "seconds": 1.33
+    },
+    {
+      "set": "fresh",
+      "question": "Can they bury the important stuff under loads of small print and disclaimers?",
+      "expected": "PRIN 2A.5.7G",
+      "in_scope": true,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.04
+    },
+    {
+      "set": "fresh",
+      "question": "If hardly anyone replies to a letter asking them to act, does that mean the letter was confusing?",
+      "expected": "PRIN 2A.5.13G",
+      "in_scope": true,
+      "evidence_level": "partly_supported",
+      "verified": [
+        "PRIN 2A.5.13G"
+      ],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 502,
+      "tokens_out": 235,
+      "seconds": 2.11
+    },
+    {
+      "set": "fresh",
+      "question": "Who should test a letter before it goes out, and who should check how it's working afterwards?",
+      "expected": "PRIN 2A.5.11G|PRIN 2A.5.10R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.10R",
+        "PRIN 2A.5.11G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 995,
+      "tokens_out": 191,
+      "seconds": 1.95
+    },
+    {
+      "set": "fresh",
+      "question": "Should a firm send me info before I buy and while I hold the product, and in a way I can review it?",
+      "expected": "PRIN 2A.5.5R|PRIN 2A.5.6R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.5R",
+        "PRIN 2A.5.6R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 610,
+      "tokens_out": 177,
+      "seconds": 1.64
+    },
+    {
+      "set": "fresh",
+      "question": "How long does a firm have to respond to a complaint?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 600,
+      "tokens_out": 111,
+      "seconds": 1.95
+    },
+    {
+      "set": "fresh",
+      "question": "Is my savings money protected if my bank goes bust?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.16
+    },
+    {
+      "set": "fresh",
+      "question": "Does a firm still have to follow these rules if it doesn't deal directly with the customer?\"",
+      "expected": "PRIN 2A.5.1R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.1R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 1039,
+      "tokens_out": 182,
+      "seconds": 1.68
+    },
+    {
+      "set": "fresh",
+      "question": "Do the communication rules apply to general messages that aren't about a specific product?",
+      "expected": "PRIN 2A.5.1R|PRIN 2A.5.4R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.1R",
+        "PRIN 2A.5.4R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 935,
+      "tokens_out": 167,
+      "seconds": 1.53
+    },
+    {
+      "set": "fresh",
+      "question": "Do these rules cover videos or spoken conversations, or only written documents?",
+      "expected": "PRIN 2A.5.1R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.1R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 971,
+      "tokens_out": 166,
+      "seconds": 1.64
+    },
+    {
+      "set": "fresh",
+      "question": "Do these rules apply to firms that only approve or distribute someone else's financial promotions?",
+      "expected": "PRIN 2A.5.1R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.1R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 578,
+      "tokens_out": 182,
+      "seconds": 1.84
+    },
+    {
+      "set": "fresh",
+      "question": "If a bank sends an email aimed only at its mortgage holders, who are the 'retail customers' it needs to think about?",
+      "expected": "PRIN 2A.5.2G|PRIN 2A.5.4R",
+      "in_scope": true,
+      "evidence_level": "partly_supported",
+      "verified": [
+        "PRIN 2A.5.3R",
+        "PRIN 2A.5.6R"
+      ],
+      "rejected": [],
+      "needs_review": true,
+      "correct": false,
+      "tokens_in": 721,
+      "tokens_out": 254,
+      "seconds": 2.35
+    },
+    {
+      "set": "fresh",
+      "question": "Do firms have to help customers make informed decisions, not just avoid lying to them?",
+      "expected": "PRIN 2A.5.3R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.3R",
+        "PRIN 2A.5.5R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 765,
+      "tokens_out": 169,
+      "seconds": 1.98
+    },
+    {
+      "set": "fresh",
+      "question": "Should a firm still communicate with me at key moments after I've already bought a product?",
+      "expected": "PRIN 2A.5.5R|PRIN 2A.5.1R",
+      "in_scope": true,
+      "evidence_level": "partly_supported",
+      "verified": [
+        "PRIN 2A.5.5R",
+        "PRIN 2A.5.1R"
+      ],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 1020,
+      "tokens_out": 245,
+      "seconds": 2.0
+    },
+    {
+      "set": "fresh",
+      "question": "Does the channel a bank uses need to give customers a proper chance to weigh up their options?",
+      "expected": "PRIN 2A.5.6R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.6R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 661,
+      "tokens_out": 142,
+      "seconds": 1.68
+    },
+    {
+      "set": "fresh",
+      "question": "Should firms use bullet points, tables, or graphics to make key points stand out?",
+      "expected": "PRIN 2A.5.7G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.7G",
+        "PRIN 2A.5.3R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 639,
+      "tokens_out": 202,
+      "seconds": 2.1
+    },
+    {
+      "set": "fresh",
+      "question": "If a firm can't avoid using technical wording, what should it do?",
+      "expected": "PRIN 2A.5.7G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.7G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 1036,
+      "tokens_out": 107,
+      "seconds": 1.4
+    },
+    {
+      "set": "fresh",
+      "question": "Should a firm put information in a logical order instead of jumping around?",
+      "expected": "PRIN 2A.5.7G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.7G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 886,
+      "tokens_out": 129,
+      "seconds": 1.4
+    },
+    {
+      "set": "fresh",
+      "question": "Should a firm change how it explains things depending on whether it's giving financial advice or just information?",
+      "expected": "PRIN 2A.5.8R",
+      "in_scope": true,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": true,
+      "correct": false,
+      "tokens_in": 894,
+      "tokens_out": 195,
+      "seconds": 1.79
+    },
+    {
+      "set": "fresh",
+      "question": "Does a firm need to explain a complex financial product differently from a simple one?",
+      "expected": "PRIN 2A.5.8R",
+      "in_scope": true,
+      "evidence_level": "partly_supported",
+      "verified": [
+        "PRIN 2A.5.3R",
+        "PRIN 2A.5.7G"
+      ],
+      "rejected": [],
+      "needs_review": true,
+      "correct": false,
+      "tokens_in": 637,
+      "tokens_out": 416,
+      "seconds": 3.72
+    },
+    {
+      "set": "fresh",
+      "question": "If I speak to someone face to face in a bank branch, should they check if I have any questions?",
+      "expected": "PRIN 2A.5.9R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.9R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 714,
+      "tokens_out": 140,
+      "seconds": 1.57
+    },
+    {
+      "set": "fresh",
+      "question": "If a firm finds out its messages are confusing people, is fixing the wording always enough?",
+      "expected": "PRIN 2A.5.10R",
+      "in_scope": true,
+      "evidence_level": "partly_supported",
+      "verified": [
+        "PRIN 2A.5.13G",
+        "PRIN 2A.5.14R"
+      ],
+      "rejected": [],
+      "needs_review": true,
+      "correct": false,
+      "tokens_in": 893,
+      "tokens_out": 256,
+      "seconds": 2.17
+    },
+    {
+      "set": "fresh",
+      "question": "Does a firm have to keep monitoring how its communications perform after sending them out?",
+      "expected": "PRIN 2A.5.10R|PRIN 2A.5.11G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.10R",
+        "PRIN 2A.5.11G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 825,
+      "tokens_out": 234,
+      "seconds": 2.32
+    },
+    {
+      "set": "fresh",
+      "question": "Does a firm still need to check how its messages are landing if it outsources its customer service?",
+      "expected": "PRIN 2A.5.11G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.10R",
+        "PRIN 2A.5.11G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 826,
+      "tokens_out": 197,
+      "seconds": 1.64
+    },
+    {
+      "set": "fresh",
+      "question": "Can a firm skip testing a message beforehand if customers need the information urgently?",
+      "expected": "PRIN 2A.5.12G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.10R",
+        "PRIN 2A.5.12G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 994,
+      "tokens_out": 157,
+      "seconds": 1.84
+    },
+    {
+      "set": "fresh",
+      "question": "Is testing more important when a message goes out to a large number of customers or could cause serious harm?",
+      "expected": "PRIN 2A.5.12G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.12G",
+        "PRIN 2A.5.10R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 997,
+      "tokens_out": 160,
+      "seconds": 2.19
+    },
+    {
+      "set": "fresh",
+      "question": "If a firm notices that one group of vulnerable customers is getting worse results from a letter, what should it do?",
+      "expected": "PRIN 2A.5.13G|PRIN 2A.5.10R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.13G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 983,
+      "tokens_out": 122,
+      "seconds": 1.39
+    },
+    {
+      "set": "fresh",
+      "question": "If my firm spots that a partner's sales brochure is causing poor customer outcomes, how quickly must we tell them?",
+      "expected": "PRIN 2A.5.14R",
+      "in_scope": true,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": true,
+      "correct": false,
+      "tokens_in": 1027,
+      "tokens_out": 194,
+      "seconds": 2.05
+    },
+    {
+      "set": "fresh",
+      "question": "Does a firm only have to share product details with another firm in its supply chain when asked, or proactively too?",
+      "expected": "PRIN 2A.5.15R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.15R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 662,
+      "tokens_out": 198,
+      "seconds": 2.66
+    },
+    {
+      "set": "fresh",
+      "question": "What must a firm consider when tailoring a message, and what extra step applies on a one-to-one call?",
+      "expected": "PRIN 2A.5.8R|PRIN 2A.5.9R",
+      "in_scope": true,
+      "evidence_level": "partly_supported",
+      "verified": [
+        "PRIN 2A.5.9R"
+      ],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 853,
+      "tokens_out": 252,
+      "seconds": 2.05
+    },
+    {
+      "set": "fresh",
+      "question": "When a firm spots a problem in its communications, must it investigate it and also consider changing its sales process?",
+      "expected": "PRIN 2A.5.10R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.10R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 816,
+      "tokens_out": 183,
+      "seconds": 2.08
+    },
+    {
+      "set": "fresh",
+      "question": "How should firms handle both a product-specific advert and a general brand update for customers?",
+      "expected": "PRIN 2A.5.4R|PRIN 2A.5.1R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.1R",
+        "PRIN 2A.5.3R",
+        "PRIN 2A.5.4R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 816,
+      "tokens_out": 217,
+      "seconds": 1.91
+    },
+    {
+      "set": "fresh",
+      "question": "What duties do firms in the same distribution chain owe each other when sharing information or spotting bad communications?",
+      "expected": "PRIN 2A.5.14R|PRIN 2A.5.15R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.15R",
+        "PRIN 2A.5.14R",
+        "PRIN 2A.5.1R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 808,
+      "tokens_out": 206,
+      "seconds": 1.78
+    },
+    {
+      "set": "fresh",
+      "question": "How should firms make key facts stand out without overwhelming customers with too much text?",
+      "expected": "PRIN 2A.5.7G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.7G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 835,
+      "tokens_out": 170,
+      "seconds": 1.4
+    },
+    {
+      "set": "fresh",
+      "question": "What does PRIN 2A.5.4R say?",
+      "expected": "PRIN 2A.5.4R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.4R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 323,
+      "tokens_out": 128,
+      "seconds": 1.46
+    },
+    {
+      "set": "fresh",
+      "question": "Summarise PRIN 2A.5.11G",
+      "expected": "PRIN 2A.5.11G",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.11G"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 382,
+      "tokens_out": 189,
+      "seconds": 1.74
+    },
+    {
+      "set": "fresh",
+      "question": "Explain PRIN 2A.5.14R in plain English.",
+      "expected": "PRIN 2A.5.14R",
+      "in_scope": true,
+      "evidence_level": "fully_supported",
+      "verified": [
+        "PRIN 2A.5.14R"
+      ],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 341,
+      "tokens_out": 151,
+      "seconds": 1.95
+    },
+    {
+      "set": "fresh",
+      "question": "How many days is the cooling-off period after buying a financial product?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.05
+    },
+    {
+      "set": "fresh",
+      "question": "How much can the FCA fine a firm for breaching the Consumer Duty?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.01
+    },
+    {
+      "set": "fresh",
+      "question": "Does every firm have to appoint a Consumer Duty champion on its board?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 732,
+      "tokens_out": 132,
+      "seconds": 1.55
+    },
+    {
+      "set": "fresh",
+      "question": "What are the FCA rules on whether a product offers fair value for its price?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.03
+    },
+    {
+      "set": "fresh",
+      "question": "How many days in advance must an insurer send a renewal notice?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.01
+    },
+    {
+      "set": "fresh",
+      "question": "Must a bank refund me if I fall victim to an authorised push payment scam?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.01
+    },
+    {
+      "set": "fresh",
+      "question": "What is the maximum compensation the Financial Ombudsman Service can award?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.01
+    },
+    {
+      "set": "fresh",
+      "question": "How long must a firm keep records of its customer phone calls?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 339,
+      "tokens_out": 121,
+      "seconds": 1.69
+    },
+    {
+      "set": "fresh",
+      "question": "Can a firm refuse to open a basic bank account for a UK resident?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": false,
+      "correct": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.04
+    },
+    {
+      "set": "fresh",
+      "question": "What is the exact reading age a firm's letters must be written at?",
+      "expected": "insufficient_evidence",
+      "in_scope": false,
+      "evidence_level": "not_covered",
+      "verified": [],
+      "rejected": [],
+      "needs_review": true,
+      "correct": true,
+      "tokens_in": 340,
+      "tokens_out": 118,
+      "seconds": 1.6
+    }
+  ]
+}
