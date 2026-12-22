@@ -1,6 +1,7 @@
 # FCA Notebook: Consumer Duty assistant
 
 **[Read the UX case study →](https://sreevxm.github.io/FCA-handbook-assistant/case-study/)**
+![tests](https://github.com/sreevxm/FCA-handbook-assistant/actions/workflows/tests.yml/badge.svg)
 
 Ask a question about the FCA's Consumer Duty rules and get a plain-English answer, **with the exact rule it's based on**. If the rules don't cover the question, it says so instead of guessing.
 
