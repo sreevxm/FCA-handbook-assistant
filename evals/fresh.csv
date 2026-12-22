@@ -8,4 +8,44 @@ question,expected
 "Who should test a letter before it goes out, and who should check how it's working afterwards?",PRIN 2A.5.11G|PRIN 2A.5.10R
 "Should a firm send me info before I buy and while I hold the product, and in a way I can review it?",PRIN 2A.5.5R|PRIN 2A.5.6R
 "How long does a firm have to respond to a complaint?",insufficient_evidence
-"Is my savings money protected if my bank goes bust?",insufficient_evidence
+"Is my savings money protected if my bank goes bust?",insufficient_evidence"
+Does a firm still have to follow these rules if it doesn't deal directly with the customer?",PRIN 2A.5.1R
+"Do the communication rules apply to general messages that aren't about a specific product?",PRIN 2A.5.1R|PRIN 2A.5.4R
+"Do these rules cover videos or spoken conversations, or only written documents?",PRIN 2A.5.1R
+"Do these rules apply to firms that only approve or distribute someone else's financial promotions?",PRIN 2A.5.1R
+"If a bank sends an email aimed only at its mortgage holders, who are the 'retail customers' it needs to think about?",PRIN 2A.5.2G|PRIN 2A.5.4R
+"Do firms have to help customers make informed decisions, not just avoid lying to them?",PRIN 2A.5.3R
+"Should a firm still communicate with me at key moments after I've already bought a product?",PRIN 2A.5.5R|PRIN 2A.5.1R
+"Does the channel a bank uses need to give customers a proper chance to weigh up their options?",PRIN 2A.5.6R
+"Should firms use bullet points, tables, or graphics to make key points stand out?",PRIN 2A.5.7G
+"If a firm can't avoid using technical wording, what should it do?",PRIN 2A.5.7G
+"Should a firm put information in a logical order instead of jumping around?",PRIN 2A.5.7G
+"Should a firm change how it explains things depending on whether it's giving financial advice or just information?",PRIN 2A.5.8R
+"Does a firm need to explain a complex financial product differently from a simple one?",PRIN 2A.5.8R
+"If I speak to someone face to face in a bank branch, should they check if I have any questions?",PRIN 2A.5.9R
+"If a firm finds out its messages are confusing people, is fixing the wording always enough?",PRIN 2A.5.10R
+"Does a firm have to keep monitoring how its communications perform after sending them out?",PRIN 2A.5.10R|PRIN 2A.5.11G
+"Does a firm still need to check how its messages are landing if it outsources its customer service?",PRIN 2A.5.11G
+"Can a firm skip testing a message beforehand if customers need the information urgently?",PRIN 2A.5.12G
+"Is testing more important when a message goes out to a large number of customers or could cause serious harm?",PRIN 2A.5.12G
+"If a firm notices that one group of vulnerable customers is getting worse results from a letter, what should it do?",PRIN 2A.5.13G|PRIN 2A.5.10R
+"If my firm spots that a partner's sales brochure is causing poor customer outcomes, how quickly must we tell them?",PRIN 2A.5.14R
+"Does a firm only have to share product details with another firm in its supply chain when asked, or proactively too?",PRIN 2A.5.15R
+"What must a firm consider when tailoring a message, and what extra step applies on a one-to-one call?",PRIN 2A.5.8R|PRIN 2A.5.9R
+"When a firm spots a problem in its communications, must it investigate it and also consider changing its sales process?",PRIN 2A.5.10R
+"How should firms handle both a product-specific advert and a general brand update for customers?",PRIN 2A.5.4R|PRIN 2A.5.1R
+"What duties do firms in the same distribution chain owe each other when sharing information or spotting bad communications?",PRIN 2A.5.14R|PRIN 2A.5.15R
+"How should firms make key facts stand out without overwhelming customers with too much text?",PRIN 2A.5.7G
+"What does PRIN 2A.5.4R say?",PRIN 2A.5.4R
+"Summarise PRIN 2A.5.11G",PRIN 2A.5.11G
+"Explain PRIN 2A.5.14R in plain English.",PRIN 2A.5.14R
+"How many days is the cooling-off period after buying a financial product?",insufficient_evidence
+"How much can the FCA fine a firm for breaching the Consumer Duty?",insufficient_evidence
+"Does every firm have to appoint a Consumer Duty champion on its board?",insufficient_evidence
+"What are the FCA rules on whether a product offers fair value for its price?",insufficient_evidence
+"How many days in advance must an insurer send a renewal notice?",insufficient_evidence
+"Must a bank refund me if I fall victim to an authorised push payment scam?",insufficient_evidence
+"What is the maximum compensation the Financial Ombudsman Service can award?",insufficient_evidence
+"How long must a firm keep records of its customer phone calls?",insufficient_evidence
+"Can a firm refuse to open a basic bank account for a UK resident?",insufficient_evidence
+"What is the exact reading age a firm's letters must be written at?",insufficient_evidence
