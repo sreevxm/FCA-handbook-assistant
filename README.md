@@ -84,10 +84,6 @@ python3 report_card.py                     # full Report Card
 Source: [FCA Handbook, PRIN 2A](https://handbook.fca.org.uk/handbook/prin2a?date=25-09-2026).
 
 
-## Disclaimer
-
-This is a portfolio project. It is **not legal advice**. Always check the FCA Handbook and your own compliance team.
-
 # FCA Notebook: Consumer Duty assistant
 
 **[Read the UX case study →](https://sreevxm.github.io/FCA-handbook-assistant/case-study/)**

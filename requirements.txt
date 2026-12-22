@@ -5,3 +5,4 @@ pytest
 rank-bm25
 fastapi
 uvicorn
+langgraph
