@@ -1,6 +1,8 @@
 import os
 import sys
 import json
+from typing import Literal
+from pydantic import BaseModel, ValidationError
 from dotenv import load_dotenv
 import anthropic
 from search import load_provisions, find_by_id
@@ -36,16 +38,39 @@ def build_prompt(question, rules):
     return f"RULES:\n{rule_text}\n\nQUESTION: {question}"
 
 
-def ask_claude(client, question, rules):
-    message = client.messages.create(
-        model=MODEL,
-        max_tokens=500,
-        system=SYSTEM_PROMPT,
-        messages=[{"role": "user", "content": build_prompt(question, rules)}],
-    )
-    text = message.content[0].text
-    json_text = text[text.find("{"): text.rfind("}") + 1]
-    return json.loads(json_text), message.usage
+class ClaudeAnswer(BaseModel):
+    evidence_level: Literal["fully_supported",
+                            "partly_supported", "not_covered"]
+    answer: str = ""
+    cited_ids: list[str] = []
+    missing: str | list[str] = ""
+
+
+SAFE_FALLBACK = {
+    "evidence_level": "not_covered",
+    "answer": "",
+    "cited_ids": [],
+    "missing": "Could not read the AI's reply.",
+}
+
+
+def ask_claude(client, question, rules, tries=2):
+    for attempt in range(tries):
+        message = client.messages.create(
+            model=MODEL,
+            max_tokens=500,
+            system=SYSTEM_PROMPT,
+            messages=[
+                {"role": "user", "content": build_prompt(question, rules)}],
+        )
+        text = message.content[0].text
+        json_text = text[text.find("{"): text.rfind("}") + 1]
+        try:
+            checked = ClaudeAnswer.model_validate_json(json_text)
+            return checked.model_dump(), message.usage
+        except ValidationError:
+            continue
+    return SAFE_FALLBACK, message.usage
 
 
 def main():
