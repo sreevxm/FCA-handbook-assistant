@@ -43,12 +43,19 @@ class State(TypedDict, total=False):
     tokens: dict
 
 
-# Load everything once
-load_dotenv()
-client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-provisions = load_provisions()
-model, embeddings = build_index(provisions)
-reranker = load_reranker()
+# Load everything once, the FIRST time it's needed (not when this file is imported).
+# So tests can import graph.py without an API key or loading the AI models.
+_loaded = {}
+
+
+def resources():
+    if not _loaded:
+        load_dotenv()
+        _loaded["client"] = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+        _loaded["provisions"] = load_provisions()
+        _loaded["model"], _loaded["embeddings"] = build_index(_loaded["provisions"])
+        _loaded["reranker"] = load_reranker()
+    return _loaded
 
 
 # --- Nodes (one job each) ---
@@ -80,8 +87,9 @@ def block_node(state):  # NEW
 
 def retrieve_node(state):
     print("→ retrieve")
-    rules = retrieve(reranker, model, embeddings,
-                     provisions, state["question"])
+    r = resources()
+    rules = retrieve(r["reranker"], r["model"], r["embeddings"],
+                     r["provisions"], state["question"])
     return {"rules": rules}
 
 
@@ -104,7 +112,7 @@ def decline_node(state):
 
 def generate_node(state):
     print("→ generate")
-    result, usage = ask_claude(client, state["question"], state["rules"])
+    result, usage = ask_claude(resources()["client"], state["question"], state["rules"])
     return {
         "result": result,
         "tokens": {"in": usage.input_tokens, "out": usage.output_tokens},

@@ -2,11 +2,18 @@ import json
 import time
 from fastapi import FastAPI
 from pydantic import BaseModel
-from graph import app as graph_app
+from contextlib import asynccontextmanager
+from graph import app as graph_app, resources
 from answer import SNAPSHOT, DISCLAIMER
 from fastapi.staticfiles import StaticFiles
 
-api = FastAPI(title="FCA Notebook API")
+@asynccontextmanager
+async def lifespan(app):
+    resources()  # load the models when the server starts, so the first question is fast
+    yield
+
+
+api = FastAPI(title="FCA Notebook API", lifespan=lifespan)
 
 
 # What the website sends us
