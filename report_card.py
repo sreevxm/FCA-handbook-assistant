@@ -1,4 +1,5 @@
 import io
+import sys
 import csv
 import json
 import time
@@ -9,6 +10,12 @@ from graph import app
 DATASETS = {"dev": "evals/dev.csv", "heldout": "evals/heldout.csv"}
 OUT_PATH = "evals/report_card.json"
 REFUSED = {"not_covered", "blocked"}
+
+# "python report_card.py fresh" scores the fresh, untouched test set instead,
+# and saves it to a separate file so the website's Report Card is not overwritten.
+if len(sys.argv) > 1 and sys.argv[1] == "fresh":
+    DATASETS = {"fresh": "evals/fresh.csv"}
+    OUT_PATH = "evals/report_card_fresh.json"
 
 
 def grade(pct):
@@ -128,7 +135,7 @@ def main():
     print("\n📋 REPORT CARD")
     print("─" * 40)
     print(f"Accuracy   {grades['accuracy']}   {accuracy}%  "
-          f"(dev {by_set['dev']}%, held-out {by_set['heldout']}%)")
+          f"({', '.join(f'{k} {v}%' for k, v in by_set.items())})")
     print(f"Refusals   {grades['refusals']}   {refusals}%")
     print(f"Citations  {grades['citations']}   {citations}%")
     print("─" * 40)
