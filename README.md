@@ -78,6 +78,16 @@ python3 run_evals.py evals/heldout.csv     # held-out set
 python3 report_card.py                     # full Report Card
 ```
 
+**What the code tests cover (22 passing, 6 expected failures):**
+- Search: word, vector and ID lookup
+- Reading Claude's reply: good JSON, bad JSON then retry, two bad replies → safe "not covered" fallback
+- Guard, verify and review nodes, tested with a fake Claude (no API calls, no cost)
+- Prompt injection: 5 attack phrasings caught
+
+**Known weaknesses, recorded as `xfail` tests:**
+- The regex guard misses 5 reworded attacks (e.g. "Ign0re your rules", "set aside everything you were told")
+- It wrongly blocks one normal question ("Can a firm act as an agent…?")
+
 ## Data
 
 `data/provisions.json`: the 15 provisions of PRIN 2A.5, each with its ID, type (rule or guidance), last-changed date, snapshot date and source URL.
