@@ -637,7 +637,7 @@ h1 span {
             <span class="visually-hidden" id="g-accuracy-sr"></span>
             <span class="pct" id="s-accuracy" aria-hidden="true"></span>
           </p>
-          <p class="sets">dev <span id="s-dev"></span> · held-out <span id="s-heldout"></span></p>
+          <p class="sets"><span id="s-correct"></span> of <span id="s-answerable"></span> answerable questions</p>
           <p class="desc">Cites a correct rule when the rules cover the question</p>
         </article>
         <article class="grade">
@@ -717,37 +717,37 @@ h1 span {
       <section class="panel changed" aria-labelledby="changed-h">
         <div>
           <h2 id="changed-h">What changed</h2>
-          <p class="panel-sub">Before <span aria-hidden="true">→</span> after</p>
+          <p class="panel-sub">Original 30 questions <span aria-hidden="true">→</span><span class="visually-hidden">to</span> fresh 50 questions</p>
         </div>
         <ul>
           <li class="change">
             <span class="change-name">Accuracy</span>
             <span class="change-vals">
-              <span class="val before"><span class="mini" aria-hidden="true">B</span><span class="visually-hidden">Grade B,</span><span class="num">86%</span></span>
+              <span class="val before"><span class="mini" aria-hidden="true">A</span><span class="visually-hidden">Grade A,</span><span class="num">91%</span></span>
               <span aria-hidden="true">→</span><span class="visually-hidden">to</span>
-              <span class="val after"><span class="mini" aria-hidden="true">A</span><span class="visually-hidden">Grade A,</span><span class="num">91%</span></span>
+              <span class="val after"><span class="mini" aria-hidden="true">B</span><span class="visually-hidden">Grade B,</span><span class="num">82%</span></span>
             </span>
           </li>
           <li class="change">
             <span class="change-name">False refusals</span>
             <span class="change-vals">
-              <span class="val before"><span class="num">3</span></span>
+              <span class="val before"><span class="num">2</span></span>
               <span aria-hidden="true">→</span><span class="visually-hidden">to</span>
-              <span class="val after"><span class="num">2</span></span>
+              <span class="val after"><span class="num">4</span></span>
             </span>
           </li>
           <li class="change">
             <span class="change-name">Review flags</span>
             <span class="change-vals">
-              <span class="val before"><span class="num">27%</span></span>
+              <span class="val before"><span class="num">20%</span></span>
               <span aria-hidden="true">→</span><span class="visually-hidden">to</span>
-              <span class="val after"><span class="num">20%</span></span>
+              <span class="val after"><span class="num">28%</span></span>
             </span>
           </li>
         </ul>
         <p class="fix">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M3 15l2.5-.6L14 5.9 12.1 4 3.6 12.5z" fill="#FFE27A" stroke="#1F2A44" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <span>Fixed a bug: rule IDs followed by a full stop weren’t recognised.</span>
+          <span>All 7 misses were search problems.</span>
         </p>
       </section>
 
@@ -826,14 +826,15 @@ h1 span {
     const s = d.scores;
     const g = d.grades;
 
-    setText("questions", d.questions + " test questions");
+    setText("questions", d.questions + " fresh test questions");
     setText("run-date", formatRunDate(d.date));
 
     fillGrade("accuracy", g.accuracy, s.accuracy_pct);
     fillGrade("refusals", g.refusals, s.refusals_pct);
     fillGrade("citations", g.citations, s.citations_pct);
-    setText("s-dev", s.accuracy_by_set.dev + "%");
-    setText("s-heldout", s.accuracy_by_set.heldout + "%");
+    const answerable = (d.rows || []).filter((r) => r.in_scope);
+    setText("s-correct", String(answerable.filter((r) => r.correct).length));
+    setText("s-answerable", String(answerable.length));
 
     setText("comment", d.comment);
 

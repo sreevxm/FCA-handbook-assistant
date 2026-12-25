@@ -51,7 +51,8 @@ def ask(q: Question):
 
 @api.get("/report-card")
 def report_card():
-    with open("evals/report_card.json", encoding="utf-8") as f:
+    # The fresh test set: 50 questions the app had never seen
+    with open("evals/report_card_fresh.json", encoding="utf-8") as f:
         return json.load(f)
 
 
