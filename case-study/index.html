@@ -1491,9 +1491,10 @@
           <div class="soft"><b>~960</b><span>Average tokens</span></div>
         </div>
         <div class="soft" style="margin-top:22px">
-          <p>All 7 misses were search problems: 4 questions were wrongly declined because search found no matching rule
-            (wording gaps), and 3 cited a nearby rule but were flagged for human review. No made-up citations, and no
-            answers to out-of-scope questions.</p>
+          <p>7 misses: 4 ended as “not covered” (in 1, search found nothing; in 3, search returned other rules and
+            Claude said they didn't answer the question), and 3 cited a nearby rule but were flagged for human review.
+            No made-up citations, and no answers to out-of-scope questions.
+            <a href="https://github.com/sreevxm/FCA-handbook-assistant/blob/main/FAILURES.md">Read the failure analysis</a>.</p>
         </div>
         <h3 style="margin-top:48px">Original test sets (30 questions)</h3>
         <p class="lede">The Report Card is built into the app. It runs all 30 test questions through the full app: 22
@@ -1733,7 +1734,7 @@
               <li>A small parsing bug moved accuracy from B to A. Testing the whole app, not just search, found it.</li>
               <li>Boards and live pages drift apart. Comparing them side by side kept the build true to the design.</li>
               <li>Test your own assumptions. With 15 rules, giving Claude every rule beat my search pipeline on accuracy. Search earns its place only at scale.</li>
-              <li>A fresh test set gives the honest number. Accuracy fell from 91% to 82%, and every miss pointed to the same fix: search wording gaps.</li>
+              <li>A fresh test set gives the honest number. Accuracy fell from 91% to 82%, and most misses came back to the same weak spot: search not bringing back the right rule.</li>
             </ul>
           </div>
           <div class="card">

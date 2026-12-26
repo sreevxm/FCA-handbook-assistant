@@ -58,7 +58,7 @@ Built with **Python, LangGraph, sentence-transformers, FastAPI, Pydantic** and t
 | Citations verified | A | 100% |
 
 - False refusals: 4 · Flagged for review: 28% · Avg answer: 1.9s, ~960 tokens
-- All 7 misses were retrieval problems: 4 questions were wrongly declined because search found nothing (wording gaps like "bury the important stuff in small print"), and 3 cited a nearby rule but were flagged "partly supported" for review. No made-up citations, and no answers to out-of-scope questions.
+- 7 misses: 4 ended as "not covered" (in 1, search found nothing; in 3, search returned other rules and Claude said they didn't answer the question), and 3 cited a nearby rule but were flagged "partly supported" for review. No made-up citations, and no answers to out-of-scope questions. Full write-up: [FAILURES.md](FAILURES.md).
 
 **Search experiments** (10 dev questions, then 20 held-out questions run once):
 
@@ -87,6 +87,8 @@ This experiment also exposed a real bug: Claude sometimes returns a thinking blo
 - The test sets are small (30 + 50 questions) and written by me with AI help. The held-out set was run once, then one bug was fixed after seeing it, which is why the fresh set exists: it gives the honest number (82%).
 - Accuracy checks the cited rule, not whether every sentence of the answer is faithful to it.
 - Known gaps: wording gaps ("social media", "pressure selling" don't match the rules' wording) and two-part questions, which are caught by the review flag rather than fixed in search.
+
+**What went wrong and how it was fixed:** four real failures, each with its cause and regression test, are written up in [FAILURES.md](FAILURES.md).
 
 ## Run it locally
 
