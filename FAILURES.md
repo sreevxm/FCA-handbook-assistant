@@ -33,7 +33,7 @@ The first step to go wrong was the exact-ID lookup in `search.py`. The ID patter
 
 - **Input:** run `compare_no_rag.py`, which gives Claude all 15 rules at once.
 - **Expected:** all 30 questions answered and scored.
-- **Actual:** it crashed after 11 questions with `AttributeError: 'ThinkingBlock' object has no attribute 'text'`.
+- **Actual:** it answered 10 questions, then crashed on the 11th with `AttributeError: 'ThinkingBlock' object has no attribute 'text'`.
 
 **Find the cause**
 
@@ -82,6 +82,17 @@ pytest collects any file whose name starts with `test_`. An old script in the ma
 The first step to go wrong was **retrieval**: the right rule wasn't among the top results. The evidence is in `evals/report_card_fresh.json`: the declined question used 0 tokens, and the other 3 "not covered" answers had no verified citations. Everyday wording ("bury the important stuff", "a partner's brochure") doesn't share words or close meaning with the rules' formal wording ("prominent", "distribution chain"). The same weakness shows in `compare_no_rag.py`: with all 15 rules in the prompt, Claude scored 22/22, against 20/22 with search.
 
 What went **right**: no made-up citations, no answers to the 12 out-of-scope questions, and every wrong rule was flagged for review.
+
+I re-ran the search on its own (`python3 rerank.py "question"`, no AI call) for the 6 misses where search returned something. The right rule was missing from the results every time, so all 7 misses started in search:
+
+| Question | Right rule | What search returned (up to 3) |
+|---|---|---|
+| Do banks have to tell the company that made a product if its leaflet is confusing customers? | 2A.5.14R | 13G, 3R, 7G |
+| Should a firm change how it explains things depending on whether it's giving financial advice or just information? | 2A.5.8R | 7G, 15R, 12G |
+| If my firm spots that a partner's sales brochure is causing poor customer outcomes, how quickly must we tell them? | 2A.5.14R | 10R, 13G, 9R |
+| If a bank sends an email aimed only at its mortgage holders, who are the 'retail customers' it needs to think about? | 2A.5.2G or 2A.5.4R | 9R, 3R, 6R |
+| Does a firm need to explain a complex financial product differently from a simple one? | 2A.5.8R | 7G, 3R (only 2 returned) |
+| If a firm finds out its messages are confusing people, is fixing the wording always enough? | 2A.5.10R | 13G, 14R, 12G |
 
 **Prevent a repeat (planned, not yet built)**
 
