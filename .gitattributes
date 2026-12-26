@@ -1,0 +1,4 @@
+# Language stats: show the Python app, not the generated pages and write-ups
+poster/** linguist-documentation
+case-study/** linguist-documentation
+web/*.html linguist-detectable=false
