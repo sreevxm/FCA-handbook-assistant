@@ -515,6 +515,14 @@ h1 span {
   .mascot:hover { transform: rotate(-4deg) translateY(-3px); }
 }
 
+/* ---------- Tablet: keep "100%" inside its card ---------- */
+@media (max-width: 1160px) {
+  .grade { padding: 18px; }
+  .grade-row { flex-wrap: wrap; gap: 10px; }
+  .stamp { width: 60px; height: 60px; font-size: 36px; }
+  .pct { font-size: 34px; }
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 900px) {
   .grades { grid-template-columns: repeat(3, minmax(0, 1fr)); }
