@@ -37,17 +37,7 @@ Built with **Python, LangGraph, sentence-transformers, FastAPI, Pydantic** and t
 
 ## Results
 
-![Report Card](docs/report-card.png)
-
-**Report Card**: all 30 test questions run through the full app. An answer only counts as correct if it cites a correct rule with a verified citation.
-
-| Area | Grade | Score |
-|---|---|---|
-| Accuracy | A | 91% (dev 86%, held-out 93%) |
-| Refusals (out-of-scope questions) | A | 100% |
-| Citations verified | A | 100% |
-
-- False refusals: 2 · Flagged for review: 20% · Avg answer: 2.0s, ~970 tokens · Declines: 0 tokens
+![Report Card showing 82% accuracy on 50 fresh questions](docs/report-card.png)
 
 **Fresh test set** (`evals/fresh.csv`): 50 new questions, written and committed *before* running, then scored once with `python3 report_card.py fresh` and not tuned afterwards.
 
@@ -59,6 +49,16 @@ Built with **Python, LangGraph, sentence-transformers, FastAPI, Pydantic** and t
 
 - False refusals: 4 · Flagged for review: 28% · Avg answer: 1.9s, ~960 tokens
 - 7 misses: 4 ended as "not covered" (in 1, search found nothing; in 3, search returned other rules and Claude said they didn't answer the question), and 3 cited a nearby rule but were flagged "partly supported" for review. No made-up citations, and no answers to out-of-scope questions. Full write-up: [FAILURES.md](FAILURES.md).
+
+**Original test sets**: 30 questions (10 dev, 20 held-out) run through the full app. An answer only counts as correct if it cites a correct rule with a verified citation.
+
+| Area | Grade | Score |
+|---|---|---|
+| Accuracy | A | 91% (dev 86%, held-out 93%) |
+| Refusals (out-of-scope questions) | A | 100% |
+| Citations verified | A | 100% |
+
+- False refusals: 2 · Flagged for review: 20% · Avg answer: 2.0s, ~970 tokens · Declines: 0 tokens
 
 **Search experiments** (10 dev questions, then 20 held-out questions run once):
 
